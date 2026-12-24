@@ -3,280 +3,270 @@ api-1     | INFO  [alembic.runtime.migration] Will assume transactional DDL.
 api-1     | INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: the 17 tables of section 4.3 with the indexes of table 6.5.
 api-1     | INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Calibrate the biceps-curl rules after the first real-phone trial (12.11.2026, chapter 10).
 api-1     | seed done
-api-1     | 2026-12-24 17:38:48,360 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
-api-1     | 2026-12-24 17:38:48,360 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
-api-1     | 2026-12-24 17:38:48,361 INFO apscheduler.scheduler Added job "_start_scheduler.<locals>.<lambda>" to job store "default"
-api-1     | 2026-12-24 17:38:48,361 INFO apscheduler.scheduler Added job "_start_scheduler.<locals>.<lambda>" to job store "default"
-api-1     | 2026-12-24 17:38:48,361 INFO apscheduler.scheduler Scheduler started
-api-1     | 2026-12-24 17:38:48,361 INFO fitvision scheduler started
+api-1     | 2026-12-24 17:45:29,104 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+api-1     | 2026-12-24 17:45:29,104 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+api-1     | 2026-12-24 17:45:29,104 INFO apscheduler.scheduler Added job "_start_scheduler.<locals>.<lambda>" to job store "default"
+api-1     | 2026-12-24 17:45:29,104 INFO apscheduler.scheduler Added job "_start_scheduler.<locals>.<lambda>" to job store "default"
+api-1     | 2026-12-24 17:45:29,104 INFO apscheduler.scheduler Scheduler started
+api-1     | 2026-12-24 17:45:29,105 INFO fitvision scheduler started
 api-1     | INFO:     Started server process [1]
 api-1     | INFO:     Waiting for application startup.
 api-1     | INFO:     Application startup complete.
 api-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-api-1     | INFO:     127.0.0.1:40808 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "POST /api/auth/login HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/dashboard HTTP/1.0" 200 OK
-web-1     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
-web-1     | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
-web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
-web-1     | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
-web-1     | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
-web-1     | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
-web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
-web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
-web-1     | /docker-entrypoint.sh: Configuration complete; ready for start up
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: using the "epoll" event method
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: nginx/1.27.5
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) 
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: OS: Linux 7.0.0-1024-azure
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 65536:65536
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: start worker processes
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: start worker process 29
+api-1     | INFO:     127.0.0.1:40590 - "GET /api/health HTTP/1.1" 200 OK
 worker-1  | /usr/local/lib/python3.12/site-packages/click/core.py:1371: UserWarning: The parameter --serializer is used more than once. Remove its duplicate as parameters should be unique.
 worker-1  |   parser = self.make_parser(ctx)
 worker-1  | /usr/local/lib/python3.12/site-packages/click/core.py:1371: UserWarning: The parameter -S is used more than once. Remove its duplicate as parameters should be unique.
-api-1     | INFO:     172.18.0.1:0 - "GET /api/dashboard HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/reports HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/export/pdf HTTP/1.0" 202 Accepted
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22/files/pdf HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/export/xlsx HTTP/1.0" 202 Accepted
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/595b52fc-8db6-4ec6-952b-a6f51b7e17de HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/595b52fc-8db6-4ec6-952b-a6f51b7e17de HTTP/1.0" 200 OK
 worker-1  |   parser = self.make_parser(ctx)
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: start worker process 30
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: start worker process 31
-web-1     | 2026/12/24 17:38:52 [notice] 1#1: start worker process 32
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:52 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "curl/8.18.0" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:53 +0000] "POST /api/auth/login HTTP/1.1" 200 452 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:53 +0000] "GET /api/dashboard HTTP/1.1" 200 1015 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:53 +0000] "GET /api/dashboard HTTP/1.1" 200 1014 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:53 +0000] "GET /api/reports HTTP/1.1" 200 4084 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:53 +0000] "POST /api/reports/22/export/pdf HTTP/1.1" 202 94 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:53 +0000] "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:54 +0000] "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:54 +0000] "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:54 +0000] "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
 worker-1  | /usr/local/lib/python3.12/site-packages/click/core.py:1364: UserWarning: The parameter --serializer is used more than once. Remove its duplicate as parameters should be unique.
 worker-1  |   self.parse_args(ctx, args)
 worker-1  | /usr/local/lib/python3.12/site-packages/click/core.py:1364: UserWarning: The parameter -S is used more than once. Remove its duplicate as parameters should be unique.
 worker-1  |   self.parse_args(ctx, args)
-worker-1  | 17:38:53 Worker rq:worker:9d4c2981ab0f4cb59555476399cb5e9e started with PID 1, version 2.1.0
-worker-1  | 17:38:53 Subscribing to channel rq:pubsub:9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:38:53 *** Listening on fitvision...
-worker-1  | 17:38:53 Cleaning registries for queue: fitvision
-worker-1  | 17:38:53 fitvision: app.tasks.job_export(22, 'pdf') (4c82185d-8e8e-4f86-a64b-5a0865e27332)
-worker-1  | 17:38:54 Successfully completed app.tasks.job_export(22, 'pdf') job in 0:00:01.254042s on worker 9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:38:54 fitvision: Job OK (4c82185d-8e8e-4f86-a64b-5a0865e27332)
-worker-1  | 17:38:54 Result is kept for 3600 seconds
-worker-1  | 17:38:55 fitvision: app.tasks.job_export(22, 'xlsx') (595b52fc-8db6-4ec6-952b-a6f51b7e17de)
-worker-1  | 17:38:55 Successfully completed app.tasks.job_export(22, 'xlsx') job in 0:00:00.632976s on worker 9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:38:55 fitvision: Job OK (595b52fc-8db6-4ec6-952b-a6f51b7e17de)
-worker-1  | 17:38:55 Result is kept for 3600 seconds
-worker-1  | 17:40:12 fitvision: app.tasks.job_export(22, 'xlsx') (b77fae6f-92ac-412b-b065-6990ace6282e)
-worker-1  | 17:40:13 Successfully completed app.tasks.job_export(22, 'xlsx') job in 0:00:00.836131s on worker 9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:40:13 fitvision: Job OK (b77fae6f-92ac-412b-b065-6990ace6282e)
-worker-1  | 17:40:13 Result is kept for 3600 seconds
-worker-1  | 17:40:13 fitvision: app.tasks.job_export(22, 'pdf') (1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed)
-worker-1  | 17:40:15 Successfully completed app.tasks.job_export(22, 'pdf') job in 0:00:01.397197s on worker 9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:40:15 fitvision: Job OK (1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed)
-worker-1  | 17:40:15 Result is kept for 3600 seconds
-worker-1  | 17:40:15 fitvision: app.tasks.job_send_report(22, 'InApp', 'PDF') (7e5836e7-a5d9-4a06-b99b-7f8b37bb97c0)
-worker-1  | 17:40:16 Successfully completed app.tasks.job_send_report(22, 'InApp', 'PDF') job in 0:00:00.904996s on worker 9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:40:16 fitvision: Job OK (7e5836e7-a5d9-4a06-b99b-7f8b37bb97c0)
-worker-1  | 17:40:16 Result is kept for 3600 seconds
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/595b52fc-8db6-4ec6-952b-a6f51b7e17de HTTP/1.0" 200 OK
+worker-1  | 17:45:31 Worker rq:worker:13b47bb974af4134b38d3e22003534ab started with PID 1, version 2.1.0
+worker-1  | 17:45:31 Subscribing to channel rq:pubsub:13b47bb974af4134b38d3e22003534ab
+worker-1  | 17:45:31 *** Listening on fitvision...
+worker-1  | 17:45:31 Cleaning registries for queue: fitvision
+worker-1  | 17:45:36 fitvision: app.tasks.job_export(22, 'pdf') (561ed498-9385-402a-ba37-50557c1c89df)
+worker-1  | 17:45:36 Successfully completed app.tasks.job_export(22, 'pdf') job in 0:00:00.708708s on worker 13b47bb974af4134b38d3e22003534ab
+web-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-1  | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+web-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: using the "epoll" event method
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: nginx/1.27.5
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) 
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: OS: Linux 7.0.0-1024-azure
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 65536:65536
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: start worker processes
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: start worker process 29
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: start worker process 30
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: start worker process 31
+web-1  | 2026/12/24 17:45:30 [notice] 1#1: start worker process 32
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:35 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "curl/8.18.0" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "POST /api/auth/login HTTP/1.1" 200 452 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "GET /api/dashboard HTTP/1.1" 200 1015 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "GET /api/dashboard HTTP/1.1" 200 1014 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "GET /api/reports HTTP/1.1" 200 4084 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "POST /api/reports/22/export/pdf HTTP/1.1" 202 94 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "GET /api/jobs/561ed498-9385-402a-ba37-50557c1c89df HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:36 +0000] "GET /api/jobs/561ed498-9385-402a-ba37-50557c1c89df HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:37 +0000] "GET /api/jobs/561ed498-9385-402a-ba37-50557c1c89df HTTP/1.1" 200 160 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:37 +0000] "GET /api/reports/22/files/pdf HTTP/1.1" 200 70005 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:37 +0000] "POST /api/reports/22/export/xlsx HTTP/1.1" 202 94 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:37 +0000] "GET /api/jobs/7b94c4ab-e8fd-4497-aa19-05fcd311cbac HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:37 +0000] "GET /api/jobs/7b94c4ab-e8fd-4497-aa19-05fcd311cbac HTTP/1.1" 200 162 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:45:37 +0000] "GET /api/reports/22/files/xlsx HTTP/1.1" 200 7340 "-" "Python-urllib/3.14" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /login HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /assets/index-XWL5NBkO.css HTTP/1.1" 200 3051 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /assets/query-DMrHPFWj.js HTTP/1.1" 200 14926 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /assets/index-D2K8r8t6.js HTTP/1.1" 200 86627 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /assets/recharts-CafPervD.js HTTP/1.1" 200 111998 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /sw.js HTTP/1.1" 200 861 "http://localhost:8080/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /assets/Login-D9RivuO2.js HTTP/1.1" 200 727 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /assets/web-vitals-DTdQsl0v.js HTTP/1.1" 200 2137 "http://localhost:8080/assets/index-D2K8r8t6.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET / HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /index.html HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /manifest.webmanifest HTTP/1.1" 200 583 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+worker-1  | 17:45:36 fitvision: Job OK (561ed498-9385-402a-ba37-50557c1c89df)
+worker-1  | 17:45:36 Result is kept for 3600 seconds
+worker-1  | 17:45:37 fitvision: app.tasks.job_export(22, 'xlsx') (7b94c4ab-e8fd-4497-aa19-05fcd311cbac)
+worker-1  | 17:45:37 Successfully completed app.tasks.job_export(22, 'xlsx') job in 0:00:00.345873s on worker 13b47bb974af4134b38d3e22003534ab
+worker-1  | 17:45:37 fitvision: Job OK (7b94c4ab-e8fd-4497-aa19-05fcd311cbac)
+worker-1  | 17:45:37 Result is kept for 3600 seconds
+worker-1  | 17:46:26 fitvision: app.tasks.job_export(22, 'xlsx') (0f29deef-51ea-48e5-8a11-96e260b74020)
+worker-1  | 17:46:27 Successfully completed app.tasks.job_export(22, 'xlsx') job in 0:00:00.468484s on worker 13b47bb974af4134b38d3e22003534ab
+worker-1  | 17:46:27 fitvision: Job OK (0f29deef-51ea-48e5-8a11-96e260b74020)
+worker-1  | 17:46:27 Result is kept for 3600 seconds
+worker-1  | 17:46:27 fitvision: app.tasks.job_export(22, 'pdf') (634722f8-a68a-4f46-9c6c-0ea8472c5837)
+worker-1  | 17:46:28 Successfully completed app.tasks.job_export(22, 'pdf') job in 0:00:00.717605s on worker 13b47bb974af4134b38d3e22003534ab
+worker-1  | 17:46:28 fitvision: Job OK (634722f8-a68a-4f46-9c6c-0ea8472c5837)
+worker-1  | 17:46:28 Result is kept for 3600 seconds
+worker-1  | 17:46:28 fitvision: app.tasks.job_send_report(22, 'InApp', 'PDF') (c7e9dd7b-61e8-4155-9ac0-bc148d957fd6)
+worker-1  | 17:46:29 Successfully completed app.tasks.job_send_report(22, 'InApp', 'PDF') job in 0:00:00.481465s on worker 13b47bb974af4134b38d3e22003534ab
+worker-1  | 17:46:29 fitvision: Job OK (c7e9dd7b-61e8-4155-9ac0-bc148d957fd6)
+worker-1  | 17:46:29 Result is kept for 3600 seconds
+worker-1  | 17:46:57 fitvision: app.tasks.job_generate_report(23) (a4d43192-b882-42fc-af65-0bbdc0cd9d57)
+worker-1  | 17:46:57 Successfully completed app.tasks.job_generate_report(23) job in 0:00:00.526316s on worker 13b47bb974af4134b38d3e22003534ab
+worker-1  | 17:46:57 fitvision: Job OK (a4d43192-b882-42fc-af65-0bbdc0cd9d57)
+worker-1  | 17:46:57 Result is kept for 3600 seconds
+api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "POST /api/auth/login HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/dashboard HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/dashboard HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/reports HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/export/pdf HTTP/1.0" 202 Accepted
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/561ed498-9385-402a-ba37-50557c1c89df HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/561ed498-9385-402a-ba37-50557c1c89df HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/561ed498-9385-402a-ba37-50557c1c89df HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22/files/pdf HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/export/xlsx HTTP/1.0" 202 Accepted
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/7b94c4ab-e8fd-4497-aa19-05fcd311cbac HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/7b94c4ab-e8fd-4497-aa19-05fcd311cbac HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22/files/xlsx HTTP/1.0" 200 OK
-api-1     | INFO:     127.0.0.1:52124 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:50020 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:35318 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:40624 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:40368 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:60666 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:44008 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:51320 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:52298 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:45328 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:34882 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:45334 - "GET /api/health HTTP/1.1" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/auth/login HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/dashboard HTTP/1.0" 200 OK
-worker-1  | 17:40:43 fitvision: app.tasks.job_generate_report(23) (32b97c1d-83f0-4dbe-99dc-7a36edca25b8)
-worker-1  | 17:40:43 Successfully completed app.tasks.job_generate_report(23) job in 0:00:00.643236s on worker 9d4c2981ab0f4cb59555476399cb5e9e
-worker-1  | 17:40:43 fitvision: Job OK (32b97c1d-83f0-4dbe-99dc-7a36edca25b8)
-worker-1  | 17:40:43 Result is kept for 3600 seconds
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:55 +0000] "GET /api/jobs/4c82185d-8e8e-4f86-a64b-5a0865e27332 HTTP/1.1" 200 160 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:55 +0000] "GET /api/reports/22/files/pdf HTTP/1.1" 200 70180 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:55 +0000] "POST /api/reports/22/export/xlsx HTTP/1.1" 202 94 "-" "Python-urllib/3.14" "-"
 api-1     | INFO:     172.18.0.1:0 - "GET /api/trainees/4/trends?weeks=8 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/trainees/4 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/exercises HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/trainees/4 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/sessions?trainee_id=4&limit=50 HTTP/1.0" 200 OK
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:55 +0000] "GET /api/jobs/595b52fc-8db6-4ec6-952b-a6f51b7e17de HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:55 +0000] "GET /api/jobs/595b52fc-8db6-4ec6-952b-a6f51b7e17de HTTP/1.1" 200 95 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:56 +0000] "GET /api/jobs/595b52fc-8db6-4ec6-952b-a6f51b7e17de HTTP/1.1" 200 162 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:38:56 +0000] "GET /api/reports/22/files/xlsx HTTP/1.1" 200 7340 "-" "Python-urllib/3.14" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /login HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /assets/index-XWL5NBkO.css HTTP/1.1" 200 3051 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /assets/query-DMrHPFWj.js HTTP/1.1" 200 14926 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /assets/index-D2K8r8t6.js HTTP/1.1" 200 86627 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /assets/recharts-CafPervD.js HTTP/1.1" 200 111998 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /sw.js HTTP/1.1" 200 861 "http://localhost:8080/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /assets/Login-D9RivuO2.js HTTP/1.1" 200 727 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET / HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /index.html HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /manifest.webmanifest HTTP/1.1" 200 583 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /pose-worker.js HTTP/1.1" 200 1106 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:10 +0000] "GET /assets/web-vitals-DTdQsl0v.js HTTP/1.1" 200 2137 "http://localhost:8080/assets/index-D2K8r8t6.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /register HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/index-XWL5NBkO.css HTTP/1.1" 200 3051 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/query-DMrHPFWj.js HTTP/1.1" 200 14926 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/index-D2K8r8t6.js HTTP/1.1" 200 86627 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/recharts-CafPervD.js HTTP/1.1" 200 111998 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /sw.js HTTP/1.1" 200 861 "http://localhost:8080/register" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/Register-BTyNJgZ2.js HTTP/1.1" 200 1018 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /manifest.webmanifest HTTP/1.1" 200 583 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /index.html HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET / HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /pose-worker.js HTTP/1.1" 200 1106 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/web-vitals-DTdQsl0v.js HTTP/1.1" 200 2137 "http://localhost:8080/assets/index-D2K8r8t6.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "POST /api/auth/login HTTP/1.1" 200 452 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/me HTTP/1.1" 200 365 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/Dashboard-BFf5G3e2.js HTTP/1.1" 200 1882 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/VirtualList-BV5gsxQE.js HTTP/1.1" 200 10925 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/format-868eUAWx.js HTTP/1.1" 200 701 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/dashboard HTTP/1.1" 200 1015 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/TraineePage-lvwvIfNF.js HTTP/1.1" 200 2484 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/trainees/4/trends?weeks=8 HTTP/1.1" 200 577 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/trainees/4 HTTP/1.1" 200 423 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /assets/TrendsChart-DHSTE25S.js HTTP/1.1" 200 700 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/sessions?trainee_id=4&limit=50 HTTP/1.1" 200 368 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:11 +0000] "GET /api/trainees/4/plans HTTP/1.1" 200 1085 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/ReportPage-DC9_C3UF.js HTTP/1.1" 200 2230 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/reports/22 HTTP/1.1" 200 851 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "POST /api/auth/register HTTP/1.1" 201 462 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/me HTTP/1.1" 200 408 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/Home-aXVS9t9d.js HTTP/1.1" 200 2251 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/format-868eUAWx.js HTTP/1.1" 200 701 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/workout-B8UZQZHi.js HTTP/1.1" 200 4773 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "POST /api/reports/22/notes HTTP/1.1" 201 184 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/geometry-D4FBFRuU.js HTTP/1.1" 200 1018 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/reports/22 HTTP/1.1" 200 947 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "POST /api/reports/22/export/xlsx HTTP/1.1" 202 94 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 2 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/plans/active HTTP/1.1" 200 4 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
 api-1     | INFO:     172.18.0.1:0 - "GET /api/trainees/4/plans HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/auth/register HTTP/1.0" 201 Created
-api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/notes HTTP/1.0" 201 Created
+api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22 HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/plans/active HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/export/xlsx HTTP/1.0" 202 Accepted
 api-1     | INFO:     172.18.0.1:0 - "GET /api/exercises HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me/sessions?limit=30 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/plans/active HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /pose-worker.js HTTP/1.1" 200 1106 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:25 +0000] "GET /register HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/index-XWL5NBkO.css HTTP/1.1" 200 3051 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/index-D2K8r8t6.js HTTP/1.1" 200 86627 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/recharts-CafPervD.js HTTP/1.1" 200 111998 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/query-DMrHPFWj.js HTTP/1.1" 200 14926 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /sw.js HTTP/1.1" 200 861 "http://localhost:8080/register" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET / HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /index.html HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /manifest.webmanifest HTTP/1.1" 200 583 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/Register-BTyNJgZ2.js HTTP/1.1" 200 1018 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /pose-worker.js HTTP/1.1" 200 1106 "http://localhost:8080/sw.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/web-vitals-DTdQsl0v.js HTTP/1.1" 200 2137 "http://localhost:8080/assets/index-D2K8r8t6.js" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "POST /api/auth/login HTTP/1.1" 200 452 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/me HTTP/1.1" 200 365 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/Dashboard-BFf5G3e2.js HTTP/1.1" 200 1882 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/VirtualList-BV5gsxQE.js HTTP/1.1" 200 10925 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/format-868eUAWx.js HTTP/1.1" 200 701 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/dashboard HTTP/1.1" 200 1014 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/TraineePage-lvwvIfNF.js HTTP/1.1" 200 2484 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/trainees/4/trends?weeks=8 HTTP/1.1" 200 577 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/trainees/4 HTTP/1.1" 200 423 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/sessions?trainee_id=4&limit=50 HTTP/1.1" 200 368 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/TrendsChart-DHSTE25S.js HTTP/1.1" 200 700 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/trainees/4/plans HTTP/1.1" 200 1085 "http://localhost:8080/trainer/trainees/4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/ReportPage-DC9_C3UF.js HTTP/1.1" 200 2230 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/reports/22 HTTP/1.1" 200 853 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "POST /api/auth/register HTTP/1.1" 201 462 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "POST /api/reports/22/notes HTTP/1.1" 201 184 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/me HTTP/1.1" 200 408 "http://localhost:8080/register" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/Home-aXVS9t9d.js HTTP/1.1" 200 2251 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/geometry-D4FBFRuU.js HTTP/1.1" 200 1018 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/workout-B8UZQZHi.js HTTP/1.1" 200 4773 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /assets/format-868eUAWx.js HTTP/1.1" 200 701 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/reports/22 HTTP/1.1" 200 946 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/plans/active HTTP/1.1" 200 4 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "POST /api/reports/22/export/xlsx HTTP/1.1" 202 94 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 2 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/me HTTP/1.1" 200 408 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 2 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/plans/active HTTP/1.1" 200 4 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:26 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /assets/Setup-CRuP2eF_.js HTTP/1.1" 200 2759 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /assets/poseClient-haQN-NKP.js HTTP/1.1" 200 2073 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /assets/speech-Dau3SMT5.js HTTP/1.1" 200 1343 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /assets/Live-z2JSVHh9.js HTTP/1.1" 200 7967 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /assets/Summary-BNGaA_Yd.js HTTP/1.1" 200 1255 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "POST /api/me/consent HTTP/1.1" 200 43 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /api/me HTTP/1.1" 200 432 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /api/jobs/0f29deef-51ea-48e5-8a11-96e260b74020 HTTP/1.1" 200 95 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /api/jobs/0f29deef-51ea-48e5-8a11-96e260b74020 HTTP/1.1" 200 162 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "GET /api/reports/22/files/xlsx HTTP/1.1" 200 6608 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:27 +0000] "POST /api/reports/22/export/pdf HTTP/1.1" 202 94 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /api/jobs/634722f8-a68a-4f46-9c6c-0ea8472c5837 HTTP/1.1" 200 95 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /api/jobs/634722f8-a68a-4f46-9c6c-0ea8472c5837 HTTP/1.1" 200 160 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /api/reports/22/files/pdf HTTP/1.1" 200 61299 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "POST /api/reports/22/send HTTP/1.1" 202 94 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /sw.js HTTP/1.1" 304 0 "http://localhost:8080/sw.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /login HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /assets/index-XWL5NBkO.css HTTP/1.1" 200 3051 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /assets/index-D2K8r8t6.js HTTP/1.1" 200 86627 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /assets/query-DMrHPFWj.js HTTP/1.1" 200 14926 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /assets/recharts-CafPervD.js HTTP/1.1" 200 111998 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /sw.js HTTP/1.1" 200 861 "http://localhost:8080/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /assets/Login-D9RivuO2.js HTTP/1.1" 200 727 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET / HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /manifest.webmanifest HTTP/1.1" 200 583 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /index.html HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /pose-worker.js HTTP/1.1" 200 1106 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:28 +0000] "GET /assets/web-vitals-DTdQsl0v.js HTTP/1.1" 200 2137 "http://localhost:8080/assets/index-D2K8r8t6.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "POST /api/auth/login HTTP/1.1" 200 474 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/me HTTP/1.1" 200 741 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /assets/geometry-D4FBFRuU.js HTTP/1.1" 200 1018 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /assets/workout-B8UZQZHi.js HTTP/1.1" 200 4773 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /assets/Home-aXVS9t9d.js HTTP/1.1" 200 2251 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /assets/format-868eUAWx.js HTTP/1.1" 200 701 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /trainer HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me/sessions?limit=30 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/plans/active HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/exercises HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/b77fae6f-92ac-412b-b065-6990ace6282e HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/me/consent HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/b77fae6f-92ac-412b-b065-6990ace6282e HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/b77fae6f-92ac-412b-b065-6990ace6282e HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/0f29deef-51ea-48e5-8a11-96e260b74020 HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/0f29deef-51ea-48e5-8a11-96e260b74020 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22/files/xlsx HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/export/pdf HTTP/1.0" 202 Accepted
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed HTTP/1.0" 200 OK
-api-1     | INFO:     127.0.0.1:38010 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/634722f8-a68a-4f46-9c6c-0ea8472c5837 HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/634722f8-a68a-4f46-9c6c-0ea8472c5837 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/22/files/pdf HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/reports/22/send HTTP/1.0" 202 Accepted
 api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/auth/login HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/exercises HTTP/1.0" 200 OK
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/me HTTP/1.1" 200 408 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 2 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/plans/active HTTP/1.1" 200 4 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/jobs/b77fae6f-92ac-412b-b065-6990ace6282e HTTP/1.1" 200 95 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/Setup-CRuP2eF_.js HTTP/1.1" 200 2759 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/poseClient-haQN-NKP.js HTTP/1.1" 200 2073 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/speech-Dau3SMT5.js HTTP/1.1" 200 1343 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/Summary-BNGaA_Yd.js HTTP/1.1" 200 1255 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /assets/Live-z2JSVHh9.js HTTP/1.1" 200 7967 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "POST /api/me/consent HTTP/1.1" 200 43 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:12 +0000] "GET /api/me HTTP/1.1" 200 432 "http://localhost:8080/workout/setup" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-api-1     | INFO:     172.18.0.1:0 - "GET /api/me/sessions?limit=30 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/plans/active HTTP/1.0" 200 OK
+api-1     | 2026-12-24 17:46:29,285 INFO fitvision.rum {"rum": "LCP", "value": 436.0, "page": "/login", "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36", "role": null}
+api-1     | 2026-12-24 17:46:29,286 INFO fitvision.rum {"rum": "INP", "value": 32.0, "page": "/", "device": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36", "role": null}
+api-1     | 2026-12-24 17:46:29,286 INFO fitvision.rum {"rum": "CLS", "value": 0.0, "page": "/", "device": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36", "role": null}
+api-1     | INFO:     172.18.0.1:0 - "POST /api/metrics/rum HTTP/1.0" 204 No Content
 api-1     | INFO:     172.18.0.1:0 - "GET /api/health HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/exercises HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/me/sessions?limit=30 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/plans/active HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/dashboard HTTP/1.0" 403 Forbidden
-api-1     | INFO:     127.0.0.1:41936 - "GET /api/health HTTP/1.1" 200 OK
-api-1     | INFO:     127.0.0.1:34698 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:53282 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:39256 - "GET /api/health HTTP/1.1" 200 OK
+api-1     | INFO:     127.0.0.1:44594 - "GET /api/health HTTP/1.1" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "POST /api/sessions HTTP/1.0" 201 Created
 api-1     | INFO:     172.18.0.1:0 - "POST /api/sessions/23/sets HTTP/1.0" 201 Created
 api-1     | INFO:     172.18.0.1:0 - "POST /api/sessions/23/finish HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/32b97c1d-83f0-4dbe-99dc-7a36edca25b8 HTTP/1.0" 200 OK
-api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/32b97c1d-83f0-4dbe-99dc-7a36edca25b8 HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/a4d43192-b882-42fc-af65-0bbdc0cd9d57 HTTP/1.0" 200 OK
+api-1     | INFO:     172.18.0.1:0 - "GET /api/jobs/a4d43192-b882-42fc-af65-0bbdc0cd9d57 HTTP/1.0" 200 OK
 api-1     | INFO:     172.18.0.1:0 - "GET /api/reports/23 HTTP/1.0" 200 OK
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:13 +0000] "GET /api/jobs/b77fae6f-92ac-412b-b065-6990ace6282e HTTP/1.1" 200 95 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:13 +0000] "GET /api/jobs/b77fae6f-92ac-412b-b065-6990ace6282e HTTP/1.1" 200 162 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:13 +0000] "GET /api/reports/22/files/xlsx HTTP/1.1" 200 6610 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:13 +0000] "POST /api/reports/22/export/pdf HTTP/1.1" 202 94 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:14 +0000] "GET /api/jobs/1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed HTTP/1.1" 200 95 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:14 +0000] "GET /sw.js HTTP/1.1" 304 0 "http://localhost:8080/sw.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:14 +0000] "GET /api/jobs/1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed HTTP/1.1" 200 95 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /api/jobs/1cc0e8e6-e15a-4eb1-b1d6-8249e85c5eed HTTP/1.1" 200 160 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /api/reports/22/files/pdf HTTP/1.1" 200 61488 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "POST /api/reports/22/send HTTP/1.1" 202 94 "http://localhost:8080/reports/22" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /login HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /assets/index-XWL5NBkO.css HTTP/1.1" 200 3051 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /assets/query-DMrHPFWj.js HTTP/1.1" 200 14926 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /assets/index-D2K8r8t6.js HTTP/1.1" 200 86627 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /assets/recharts-CafPervD.js HTTP/1.1" 200 111998 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /sw.js HTTP/1.1" 200 861 "http://localhost:8080/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /assets/Login-D9RivuO2.js HTTP/1.1" 200 727 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET / HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /manifest.webmanifest HTTP/1.1" 200 583 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /index.html HTTP/1.1" 200 564 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /pose-worker.js HTTP/1.1" 200 1106 "http://localhost:8080/sw.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:15 +0000] "GET /assets/web-vitals-DTdQsl0v.js HTTP/1.1" 200 2137 "http://localhost:8080/assets/index-D2K8r8t6.js" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "POST /api/auth/login HTTP/1.1" 200 474 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/me HTTP/1.1" 200 741 "http://localhost:8080/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /assets/Home-aXVS9t9d.js HTTP/1.1" 200 2251 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /assets/format-868eUAWx.js HTTP/1.1" 200 701 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /assets/workout-B8UZQZHi.js HTTP/1.1" 200 4773 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /assets/geometry-D4FBFRuU.js HTTP/1.1" 200 1018 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 351 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/plans/active HTTP/1.1" 200 1076 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /trainer HTTP/1.1" 200 564 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/me HTTP/1.1" 200 741 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 351 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/plans/active HTTP/1.1" 200 1076 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:16 +0000] "GET /api/dashboard HTTP/1.1" 403 48 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:42 +0000] "POST /api/sessions HTTP/1.1" 201 201 "http://localhost:8080/workout/live" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:42 +0000] "POST /api/sessions/23/sets HTTP/1.1" 201 133 "http://localhost:8080/workout/live" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:43 +0000] "POST /api/sessions/23/finish HTTP/1.1" 200 339 "http://localhost:8080/workout/summary/e508f8af-b77a-4004-ae6b-55bbe5d715b8" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:43 +0000] "GET /api/jobs/32b97c1d-83f0-4dbe-99dc-7a36edca25b8 HTTP/1.1" 200 95 "http://localhost:8080/workout/summary/e508f8af-b77a-4004-ae6b-55bbe5d715b8" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:43 +0000] "GET /api/jobs/32b97c1d-83f0-4dbe-99dc-7a36edca25b8 HTTP/1.1" 200 108 "http://localhost:8080/workout/summary/e508f8af-b77a-4004-ae6b-55bbe5d715b8" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:43 +0000] "GET /assets/ReportPage-DC9_C3UF.js HTTP/1.1" 200 2230 "http://localhost:8080/reports/23" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
-web-1     | 172.18.0.1 - - [24/Dec/2026:17:40:43 +0000] "GET /api/reports/23 HTTP/1.1" 200 580 "http://localhost:8080/reports/23" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/plans/active HTTP/1.1" 499 0 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 499 0 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/exercises HTTP/1.1" 499 0 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "POST /api/metrics/rum HTTP/1.1" 204 0 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/health HTTP/1.1" 200 15 "http://localhost:8080/trainer" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/me HTTP/1.1" 200 741 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/exercises HTTP/1.1" 200 854 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/me/sessions?limit=30 HTTP/1.1" 200 351 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/plans/active HTTP/1.1" 200 1076 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:29 +0000] "GET /api/dashboard HTTP/1.1" 403 48 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:56 +0000] "POST /api/sessions HTTP/1.1" 201 201 "http://localhost:8080/workout/live" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:57 +0000] "POST /api/sessions/23/sets HTTP/1.1" 201 133 "http://localhost:8080/workout/live" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:57 +0000] "POST /api/sessions/23/finish HTTP/1.1" 200 339 "http://localhost:8080/workout/summary/aaef2b8b-8d69-4d91-9f29-f62868c0527d" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:57 +0000] "GET /api/jobs/a4d43192-b882-42fc-af65-0bbdc0cd9d57 HTTP/1.1" 200 95 "http://localhost:8080/workout/summary/aaef2b8b-8d69-4d91-9f29-f62868c0527d" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:58 +0000] "GET /api/jobs/a4d43192-b882-42fc-af65-0bbdc0cd9d57 HTTP/1.1" 200 108 "http://localhost:8080/workout/summary/aaef2b8b-8d69-4d91-9f29-f62868c0527d" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:58 +0000] "GET /assets/ReportPage-DC9_C3UF.js HTTP/1.1" 200 2230 "http://localhost:8080/reports/23" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
+web-1  | 172.18.0.1 - - [24/Dec/2026:17:46:58 +0000] "GET /api/reports/23 HTTP/1.1" 200 583 "http://localhost:8080/reports/23" "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36" "-"
