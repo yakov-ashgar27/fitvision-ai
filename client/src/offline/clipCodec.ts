@@ -7,8 +7,12 @@
  *   image z:    int16 over [-2, 2] (MediaPipe's relative depth; step 6.1e-5)
  *   world x, y, z: int16 in units of 0.1 mm over ±3.2767 m
  *   visibility: uint8, step 1/255
- * Values outside a range are clamped. A frame has an image block and a world block (33 landmarks each); a
- * missing block is stored as zeros with its presence bit cleared.
+ * Values outside a range are clamped. A landmark with a non-finite coordinate (NaN, ±Infinity), or missing from a
+ * shorter array, is stored with visibility 0, so it decodes as "not seen" rather than as a point at 0.
+ * A frame has an image block and a world block (33 landmarks each); a missing block is stored as zeros with its
+ * presence bit cleared.
+ * Timestamps: offset from the first frame in units of 0.1 ms (u32, up to ~119 hours), so timing errors stay
+ * below 0.05 ms and do not distort velocities (1 ms rounding would be up to 1.5% of a 33 ms frame interval).
  * (The plan said Float16; fixed-step integers give a better, uniform precision, compress better after delta
  * coding, and need no Float16Array, which many phone browsers do not have.)
  *
@@ -16,7 +20,7 @@
  *   header (24 bytes, little-endian): "FVLC", version u8 = 1, flags u8 (bit 1 = payload gzip-compressed),
  *     reserved u16, frame count u32, payload length before compression u32, CRC-32 of that payload u32,
  *     bytes per frame u32
- *   payload: per frame time offset from the first frame (u32 ms), per frame presence (u8: bit 0 image, bit 1
+ *   payload: per frame time offset from the first frame (u32, 0.1 ms units), per frame presence (u8: bit 0 image, bit 1
  *     world), then the frame records byte-column by byte-column, each column delta-coded along time (mod 256).
  *     Neighbouring frames are nearly identical, so the deltas are mostly small and compress well.
  *
@@ -35,7 +39,7 @@ const MAGIC = [0x46, 0x56, 0x4c, 0x43]; // "FVLC"
 export const CODEC_VERSION = 1;
 
 export interface ClipFrame {
-  /** ms; stored relative to the first frame */
+  /** ms; stored relative to the first frame, to 0.1 ms */
   t: number;
   image: Lm[] | null;
   world: Lm[] | null;
@@ -60,7 +64,8 @@ function putBlock(dv: DataView, off: number, pts: Lm[], world: boolean) {
   for (let i = 0; i < N_LANDMARKS; i++) {
     const p = pts[i];
     const o = off + i * LM_BYTES;
-    if (!p) continue; // stays zero
+    if (!p) continue; // stays zero: visibility 0, "not seen"
+    if (![p.x, p.y, p.z ?? 0].every(Number.isFinite)) continue; // a broken point is "not seen", not a point at 0
     if (world) {
       dv.setInt16(o, qi16(p.x, 10000), true);
       dv.setInt16(o + 2, qi16(p.y, 10000), true);
@@ -138,7 +143,7 @@ function payload(frames: QFrame[]): Uint8Array {
   const dv = new DataView(buf.buffer);
   const t0 = n ? frames[0].t : 0;
   frames.forEach((f, i) => {
-    dv.setUint32(i * 4, Math.max(0, Math.min(0xffffffff, Math.round(f.t - t0))), true);
+    dv.setUint32(i * 4, Math.max(0, Math.min(0xffffffff, Math.round((f.t - t0) * 10))), true);
     buf[n * 4 + i] = f.present;
   });
   let o = n * 5;
@@ -155,7 +160,7 @@ function payload(frames: QFrame[]): Uint8Array {
 
 function unpayload(buf: Uint8Array, n: number): QFrame[] {
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-  const frames: QFrame[] = Array.from({ length: n }, (_, i) => ({ t: dv.getUint32(i * 4, true), present: buf[n * 4 + i], data: new Uint8Array(FRAME_BYTES) }));
+  const frames: QFrame[] = Array.from({ length: n }, (_, i) => ({ t: dv.getUint32(i * 4, true) / 10, present: buf[n * 4 + i], data: new Uint8Array(FRAME_BYTES) }));
   let o = n * 5;
   for (let j = 0; j < FRAME_BYTES; j++) {
     let prev = 0;

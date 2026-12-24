@@ -38,7 +38,7 @@ describe("clip codec", () => {
     let maxWorld = 0;
     let maxVis = 0;
     frames.forEach((f, i) => {
-      expect(back[i].t).toBe(Math.round(f.t - frames[0].t));
+      expect(Math.abs(back[i].t - (f.t - frames[0].t))).toBeLessThanOrEqual(0.05 + 1e-9);
       f.image.forEach((p, k) => {
         const q = back[i].image![k];
         maxImg = Math.max(maxImg, Math.abs(p.x - q.x), Math.abs(p.y - q.y));
@@ -59,7 +59,7 @@ describe("clip codec", () => {
     for (const compress of [true, false]) {
       const enc = await encodeClip(q, { compress });
       expect(enc.compressed).toBe(compress && canCompress());
-      expect(await decodeClip(enc.bytes)).toEqual(q.map((f) => ({ ...f, t: Math.round(f.t - q[0].t) })));
+      expect(await decodeClip(enc.bytes)).toEqual(q.map((f) => ({ ...f, t: Math.round((f.t - q[0].t) * 10) / 10 })));
     }
   });
 
@@ -124,6 +124,42 @@ describe("local clip storage", () => {
     expect(await loadClip(res.meta.id)).toEqual({ ok: false, reason: "expired" });
     expect(await listClips()).toEqual([]);
     expect((await clipUsage()).count).toBe(0);
+  });
+
+  it("expiry boundary: available until the last millisecond, gone exactly at expiresAt", async () => {
+    const res = await saveClip(info(), quantized().slice(0, 50));
+    if (!res.ok) throw new Error("save failed");
+    now = res.meta.expiresAt - 1;
+    expect((await loadClip(res.meta.id)).ok).toBe(true);
+    now = res.meta.expiresAt;
+    expect(await loadClip(res.meta.id)).toEqual({ ok: false, reason: "expired" });
+  });
+
+  it("retention can be configured", async () => {
+    clipEnv.limits = { ...CLIP_LIMITS, retentionDays: 1 };
+    const res = await saveClip(info(), quantized().slice(0, 50));
+    expect(res.ok && res.meta.expiresAt - res.meta.createdAt).toBe(DAY);
+  });
+
+  it("limit boundary: a total exactly at maxTotalBytes is allowed, one byte over evicts", async () => {
+    const a = await saveClip(info(1), quantized(1).slice(0, 300));
+    if (!a.ok) throw new Error("save failed");
+    const probe = await saveClip(info(9), quantized(2).slice(0, 300));
+    if (!probe.ok) throw new Error("save failed");
+    await deleteClip(probe.meta.id);
+    clipEnv.limits = { ...CLIP_LIMITS, maxTotalBytes: a.meta.bytes + probe.meta.bytes };
+    const b = await saveClip(info(2), quantized(2).slice(0, 300));
+    expect(b.ok && b.evicted).toEqual([]);
+    await deleteClip(b.ok ? b.meta.id : "");
+    clipEnv.limits = { ...CLIP_LIMITS, maxTotalBytes: a.meta.bytes + probe.meta.bytes - 1 };
+    const c = await saveClip(info(3), quantized(2).slice(0, 300));
+    expect(c.ok && c.evicted).toEqual([a.meta.id]);
+  });
+
+  it("deleting something that does not exist is harmless", async () => {
+    expect(await deleteClip("nope")).toBe(true);
+    expect(await deleteClipsForWorkout("nope")).toBe(0);
+    expect(await loadClip("nope")).toEqual({ ok: false, reason: "not-found" });
   });
 
   it("purges expired clips when another one is saved", async () => {
