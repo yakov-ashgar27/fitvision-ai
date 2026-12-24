@@ -1,8 +1,8 @@
 
 Running 3 tests using 2 workers
 
-  ✓  1 [desktop] › e2e/trainer.spec.ts:5:1 › trainer reviews, exports and sends a report (3.7s)
-  ✓  3 [desktop] › e2e/trainer.spec.ts:26:1 › trainee cannot open the trainer dashboard (RBAC in the UI and the API) (918ms)
-  ✓  2 [mobile] › e2e/workout.spec.ts:9:1 › trainee squat workout, live feedback and report (UC-1, TC-01, TC-02) (32.5s)
+  ✓  1 [desktop] › e2e/trainer.spec.ts:5:1 › trainer reviews, exports and sends a report (5.0s)
+  ✓  3 [desktop] › e2e/trainer.spec.ts:26:1 › trainee cannot open the trainer dashboard (RBAC in the UI and the API) (1.2s)
+  ✓  2 [mobile] › e2e/workout.spec.ts:9:1 › trainee squat workout, live feedback and report (UC-1, TC-01, TC-02) (33.8s)
 
-  3 passed (35.6s)
+  3 passed (35.2s)

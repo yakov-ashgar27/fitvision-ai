@@ -1,4 +1,4 @@
-# CI a5c4128 on feature/p0-measurement-foundation
+# CI 40ab3b7 on 2/merge
 | job | result |
 | --- | --- |
 | server | success |
