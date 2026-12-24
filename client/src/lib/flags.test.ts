@@ -4,23 +4,32 @@ import { FLAG_DEFAULTS, flag, flags, setFlag } from "./flags";
 
 afterEach(() => localStorage.clear());
 
+const ALL_OFF = { oneEuroFilter: false, ruleConfidence: false, repMetrics: false, landmarkClips: false };
+
 describe("feature flags", () => {
-  it("are all off by default", () => {
-    expect(Object.values(FLAG_DEFAULTS).every((v) => v === false)).toBe(true);
-    expect(Object.values(flags()).every((v) => v === false)).toBe(true);
+  it("default: T1-T3 on for everyone, T4 (landmark clips) off", () => {
+    expect(FLAG_DEFAULTS).toEqual({ oneEuroFilter: true, ruleConfidence: true, repMetrics: true, landmarkClips: false });
+    expect(flags()).toEqual(FLAG_DEFAULTS);
+    expect(engineOptionsFromFlags()).toEqual({ filter: "one-euro", confidence: true, metrics: true });
   });
-  it("give the V1 engine options when off", () => {
+  it("all off on a device gives the V1 engine options", () => {
+    localStorage.setItem("fv:flags", JSON.stringify(ALL_OFF));
     expect(engineOptionsFromFlags()).toEqual({});
   });
-  it("turn on only with the literal value true", () => {
-    localStorage.setItem("fv:flags", JSON.stringify({ oneEuroFilter: "yes" }));
-    expect(flag("oneEuroFilter")).toBe(false);
-    setFlag("oneEuroFilter", true);
+  it("a stored boolean overrides the default, both ways", () => {
+    setFlag("ruleConfidence", false);
+    expect(flag("ruleConfidence")).toBe(false);
+    setFlag("landmarkClips", true);
+    expect(flag("landmarkClips")).toBe(true);
+    expect(flag("oneEuroFilter")).toBe(true); // untouched flags keep their default
+  });
+  it("a non-boolean stored value is ignored", () => {
+    localStorage.setItem("fv:flags", JSON.stringify({ oneEuroFilter: "no", landmarkClips: "yes" }));
     expect(flag("oneEuroFilter")).toBe(true);
-    expect(engineOptionsFromFlags().filter).toBe("one-euro");
+    expect(flag("landmarkClips")).toBe(false);
   });
   it("fall back to defaults when the stored value is unreadable", () => {
     localStorage.setItem("fv:flags", "{not json");
-    expect(flag("oneEuroFilter")).toBe(false);
+    expect(flags()).toEqual(FLAG_DEFAULTS);
   });
 });

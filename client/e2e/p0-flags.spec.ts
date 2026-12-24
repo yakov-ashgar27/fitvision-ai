@@ -13,6 +13,7 @@ import { register, replayFrames } from "./helpers";
 
 const V1_REP_KEYS = ["duration_ms", "errors", "max_angle_deg", "min_angle_deg", "reached_depth", "rep_number"];
 const ALL_FLAGS = { oneEuroFilter: true, ruleConfidence: true, repMetrics: true, landmarkClips: true };
+const ALL_OFF = { oneEuroFilter: false, ruleConfidence: false, repMetrics: false, landmarkClips: false };
 
 function frames() {
   const rep9: [number, number] = [1000 + 8 * 2800, 1000 + 8 * 2800 + 2400];
@@ -78,7 +79,8 @@ async function deviceData(page: Page) {
   });
 }
 
-test("P0 flags off (default): V1 behaviour, nothing new stored or sent", async ({ page }) => {
+test("P0 flags all off on the device: V1 behaviour, nothing new stored or sent", async ({ page }) => {
+  await page.addInitScript((f) => localStorage.setItem("fv:flags", JSON.stringify(f)), ALL_OFF);
   const { sets } = await runSet(page, "p0off");
   // the poorly tracked rep is judged as in V1: 10 reps counted, 10 uploaded, all clean
   await expect(page.getByTestId("summary-reps")).toHaveText("10");
@@ -132,3 +134,17 @@ test("P0 flags on: confidence, metrics and local clips work end to end, and noth
   expect(c.expiresAt - c.createdAt).toBe(7 * 86_400_000);
   expect(d.clipMagic).toEqual(["FVLC"]);
 });
+
+test("P0 default flags (no device override): T1-T3 on, no landmark clips stored", async ({ page }) => {
+  const { sets, bodies } = await runSet(page, "p0default");
+  await expect(page.getByTestId("summary-reps")).toHaveText("10");
+  await expect(page.getByTestId("summary-unjudged")).toHaveText("1");
+  expect(sets[0].reps.map((r: any) => r.rep_number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  for (const r of sets[0].reps) expect(Object.keys(r).sort()).toEqual(V1_REP_KEYS);
+  for (const b of bodies) expect(b).not.toMatch(/metrics|unjudged|confidence|certainty|withheld|FVLC|visibility|"world"/);
+  const d = await deviceData(page);
+  expect(d.sets[0].metrics).toHaveLength(9);
+  expect(d.sets[0].unjudged).toHaveLength(1);
+  expect(d.names).not.toContain("fitvision-clips"); // T4 stays off by default
+});
+
