@@ -25,6 +25,8 @@ function perFrameUs(opts: EngineOptions, rounds = 15): number {
 export const CONFIGS: Record<string, EngineOptions> = {
   "V1 (all flags off)": {},
   "T1 one-euro": { filter: "one-euro" },
+  "T2 confidence": { confidence: true },
+  "T1 + T2": { filter: "one-euro", confidence: true },
 };
 
 perFrameUs({}, 5); // warm-up (JIT)

@@ -9,7 +9,7 @@ import { cueLang, say, setSounds, setVoice, sfx, soundsOn, spokenLang, voiceOn, 
 import { addSet, finishWorkout } from "../../offline/sync";
 import { drawSkeleton } from "../../vision/draw";
 import { PosePipeline, PipelineStats, shutdownPose } from "../../vision/poseClient";
-import { loadWorkout, saveWorkout } from "../../workout";
+import { loadWorkout, saveWorkout, setPayload } from "../../workout";
 
 export default function Live() {
   const nav = useNavigate();
@@ -67,9 +67,7 @@ export default function Live() {
         exercise_id: item.exercise.exercise_id,
         started_at: setStart.current,
         ended_at: new Date().toISOString(),
-        reps: done.map(({ score: _s, is_valid: _v, violated: _vi, ...r }) => r),
-        scores: done.map((r) => r.score),
-        valid: done.filter((r) => r.is_valid).length,
+        ...setPayload(done),
         messages: shownMessages.current.splice(0),
       });
     }
@@ -131,6 +129,12 @@ export default function Live() {
           reps.current.push(rep);
           setCount(eng.state.reps);
           setValid(eng.state.validReps);
+          if (rep.certainty === "uncertain") {
+            // T2: counted as a movement but not judged; no praise, no pop, no correction
+            coach.current?.onRep(rep, eng.state.reps);
+            if (eng.state.reps >= item.target_reps) void endSetRef.current();
+            return;
+          }
           const good = rep.is_valid && rep.violated.length === 0;
           setFlash(good ? "good" : "bad");
           window.setTimeout(() => setFlash(null), 450);
@@ -207,9 +211,7 @@ export default function Live() {
         exercise_id: item.exercise.exercise_id,
         started_at: setStart.current,
         ended_at: new Date().toISOString(),
-        reps: reps.current.map(({ score: _s, is_valid: _v, violated: _vi, ...r }) => r),
-        scores: reps.current.map((r) => r.score),
-        valid: reps.current.filter((r) => r.is_valid).length,
+        ...setPayload(reps.current),
         messages: shownMessages.current.splice(0),
       });
       reps.current = [];
@@ -334,3 +336,4 @@ function Confetti() {
     </div>
   );
 }
+

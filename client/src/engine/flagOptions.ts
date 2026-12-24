@@ -5,5 +5,6 @@ import type { EngineOptions } from "./engine";
 export function engineOptionsFromFlags(f: Record<FlagName, boolean> = flags()): EngineOptions {
   const o: EngineOptions = {};
   if (f.oneEuroFilter) o.filter = "one-euro";
+  if (f.ruleConfidence) o.confidence = true;
   return o;
 }

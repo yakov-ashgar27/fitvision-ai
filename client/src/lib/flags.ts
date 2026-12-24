@@ -9,6 +9,8 @@
 export const FLAG_DEFAULTS = {
   /** T1: One-Euro filter instead of the 5-frame moving average for joint angles */
   oneEuroFilter: false,
+  /** T2: rule confidence, withheld violations and "uncertain" reps */
+  ruleConfidence: false,
 } as const;
 
 export type FlagName = keyof typeof FLAG_DEFAULTS;

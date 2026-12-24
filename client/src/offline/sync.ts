@@ -12,6 +12,7 @@ export interface LocalSet extends SetIn {
   scores: number[]; // per-rep scores, for the local summary
   valid: number; // valid reps (BR-01)
   messages: string[]; // feedback shown, for the local summary
+  uncertain?: number; // T2: reps seen but not judged (low confidence); kept on the device, not uploaded
 }
 
 export interface LocalWorkout {

@@ -9,7 +9,7 @@
  */
 import type { ErrorIn, Exercise, RepIn, Rule, Severity } from "../api/types";
 import { OneEuroFilter, OneEuroParams, Smoother } from "./filters";
-import { angle, isLeft, Lm, meanVisibility, mirror, MovingAverage, visible } from "./geometry";
+import { angle, isLeft, Lm, meanVisibility, MIN_VISIBILITY, mirror, MovingAverage, visible } from "./geometry";
 
 export type EnginePhase = "Standing" | "Down" | "Bottom" | "Up";
 export const SEVERITY_PENALTY: Record<Severity, number> = { Low: 5, Med: 15, High: 30 };
@@ -28,10 +28,36 @@ export interface Feedback {
   joints: number[];
 }
 
+export interface Violation {
+  rule_id: number;
+  severity: Severity;
+  message: string;
+}
+
+/** A violation the engine saw but does not count, because the rule's joints were not seen reliably (T2). */
+export interface WithheldViolation extends Violation {
+  /** share of the rule's frames in this rep that were dropped for low confidence, 0..1 */
+  dropped_fraction: number;
+}
+
 export interface CompletedRep extends RepIn {
+  /** 100 minus the penalties of the violations that count (BR-02) */
   score: number;
   is_valid: boolean;
-  violated: { rule_id: number; severity: Severity; message: string }[];
+  violated: Violation[];
+  /**
+   * T2, only with the `confidence` option. "certain": counted and judged normally. "uncertain": the counting
+   * joint itself was not seen reliably (more than maxDroppedFraction of the rep's frames dropped), so nothing
+   * about this rep is penalised: no violations, no errors, not valid, and it is not uploaded as a V1 rep.
+   * An incorrect rep is a certain rep with violations; an uncertain rep is one the engine cannot judge.
+   */
+  certainty?: "certain" | "uncertain";
+  /** mean confidence (lowest landmark visibility) of the counting joint over the rep, 0..1 */
+  confidence?: number;
+  /** violations withheld for low confidence; they carry no penalty */
+  withheld?: WithheldViolation[];
+  /** per rule id: share of its frames in this rep that were judged (not dropped), 0..1 */
+  coverage?: Record<number, number>;
 }
 
 export interface EngineState {
@@ -40,6 +66,8 @@ export interface EngineState {
   reps: number;
   validReps: number;
   partials: number;
+  /** T2: reps counted as movements but not judged, because the counting joint was not seen reliably */
+  uncertainReps: number;
   tracking: boolean; // false when the body is not fully visible
   side: "left" | "right" | "both";
   feedback: Feedback | null;
@@ -60,6 +88,15 @@ export interface EngineOptions {
    */
   filter?: "moving-average" | "one-euro";
   oneEuro?: Partial<OneEuroParams>;
+  /**
+   * T2, feature flag `ruleConfidence`. Off (V1): a side of the body is used when its three landmarks have
+   * visibility >= 0.5, and every violation counts. On: a rule's frame is used only when its landmarks have
+   * visibility >= minConfidence; a rule whose frames were dropped more than maxDroppedFraction of the rep has
+   * its violation withheld; if that rule is the counting joint, the whole rep is "uncertain" and not penalised.
+   */
+  confidence?: boolean;
+  minConfidence?: number;
+  maxDroppedFraction?: number;
   now?: () => Date;
 }
 
@@ -67,6 +104,23 @@ export function primaryRule(ex: Exercise): Rule | undefined {
   return (
     ex.rules.find((r) => r.phase === "Bottom" && r.max_angle != null) ?? ex.rules.find((r) => r.max_angle != null)
   );
+}
+
+/** The V1 wire format of a rep (RepIn), copied field by field, so nothing added by P0 options is uploaded. */
+export function toRepIn(r: CompletedRep): RepIn {
+  const { rep_number, duration_ms, min_angle_deg, max_angle_deg, reached_depth, errors } = r;
+  return { rep_number, duration_ms, min_angle_deg, max_angle_deg, reached_depth, errors };
+}
+
+/**
+ * Reps of a set for the V1 upload. Uncertain reps (T2) stay on the device, because the V1 API cannot say
+ * "not judged" and would count them as invalid; the remaining reps are renumbered 1..n. Without uncertain reps
+ * (always the case with the confidence option off) the reps are sent exactly as before.
+ */
+export function uploadableReps(reps: CompletedRep[]): RepIn[] {
+  const kept = reps.filter((r) => r.certainty !== "uncertain");
+  if (kept.length === reps.length) return reps.map(toRepIn);
+  return kept.map((r, i) => ({ ...toRepIn(r), rep_number: i + 1 }));
 }
 
 export function repScore(severities: Severity[]): number {
@@ -79,6 +133,11 @@ export class TechniqueEngine {
   readonly primary: Rule;
   private readonly rules: Rule[];
   private readonly o: Required<Omit<EngineOptions, "now" | "oneEuro">> & { now: () => Date; oneEuro: Partial<OneEuroParams> };
+  private readonly visMin: number;
+  /** T2: per rule, frames seen and dropped during the current rep */
+  private frameCount = new Map<number, { seen: number; dropped: number }>();
+  private confSum = 0;
+  private confN = 0;
   private readonly useHipDrop: boolean;
   state: EngineState;
 
@@ -118,13 +177,17 @@ export class TechniqueEngine {
       minDescent: 10,
       filter: "moving-average",
       oneEuro: {},
+      confidence: false,
+      minConfidence: 0.6,
+      maxDroppedFraction: 0.3,
       now: () => new Date(),
       ...opts,
     };
     this.smooth = this.makeSmoother();
+    this.visMin = this.o.confidence ? Math.max(MIN_VISIBILITY, this.o.minConfidence) : MIN_VISIBILITY;
     // front-view knee counting (squat) also requires the hips to drop (section 4.6)
     this.useHipDrop = exercise.camera_view === "Front" && [25, 26].includes(p.landmark_b);
-    this.state = { phase: "Standing", angle: null, reps: 0, validReps: 0, partials: 0, tracking: false, side: "both", feedback: null };
+    this.state = { phase: "Standing", angle: null, reps: 0, validReps: 0, partials: 0, uncertainReps: 0, tracking: false, side: "both", feedback: null };
   }
 
   private makeSmoother(): Smoother {
@@ -150,10 +213,42 @@ export class TechniqueEngine {
     const vis = f.image!;
     const vals: number[] = [];
     for (const [a, b, c] of this.sides(rule)) {
-      if (!visible([vis[a], vis[b], vis[c]])) continue;
+      if (!visible([vis[a], vis[b], vis[c]], this.visMin)) continue;
       vals.push(angle(src[a], src[b], src[c], use3d && !!f.world, use3d && f.world ? 1 : this.o.aspect));
     }
     return vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : NaN;
+  }
+
+  /** T2: confidence of a rule in a frame = lowest visibility of its landmarks, on the best side used. */
+  private ruleConfidence(rule: Rule, f: Frame): number {
+    const vis = f.image!;
+    let best = 0;
+    for (const [a, b, c] of this.sides(rule)) best = Math.max(best, Math.min(...[a, b, c].map((i) => vis[i]?.visibility ?? (vis[i] ? 1 : 0))));
+    return best;
+  }
+
+  /** T2: records whether a rule could be judged in this frame of the current rep. */
+  private count(rule: Rule, judged: boolean) {
+    if (!this.o.confidence || this.state.phase === "Standing") return;
+    let c = this.frameCount.get(rule.rule_id);
+    if (!c) this.frameCount.set(rule.rule_id, (c = { seen: 0, dropped: 0 }));
+    if (judged) c.seen += 1;
+    else c.dropped += 1;
+  }
+
+  /** T2: is a rule judged in this phase of the rep? */
+  private relevant(r: Rule, phase: EnginePhase): boolean {
+    if (r === this.primary) return true;
+    if (r.phase === "Bottom") return phase === "Down" || phase === "Bottom";
+    if (r.phase === "Up") return phase === "Up";
+    return r.phase === null || r.phase === phase;
+  }
+
+  /** T2: a frame of the current rep in which the counting joint was not usable: no rule was judged in it. */
+  private dropFrame(noBody: boolean) {
+    if (!this.o.confidence || this.state.phase === "Standing") return;
+    if (noBody) this.confN += 1; // confidence 0
+    for (const r of this.rules) if (this.relevant(r, this.state.phase)) this.count(r, false);
   }
 
   private chooseSide(f: Frame) {
@@ -184,15 +279,22 @@ export class TechniqueEngine {
   /** Feed one pose frame. Returns a completed repetition when one ends. */
   process(f: Frame): CompletedRep | null {
     if (!f.image) {
+      this.dropFrame(true);
       this.state.tracking = f.t - this.lastSeen < 2000;
       return null;
     }
     this.chooseSide(f);
     const raw = this.ruleAngle(this.primary, f, true);
+    if (this.o.confidence && this.state.phase !== "Standing") {
+      this.confSum += this.ruleConfidence(this.primary, f);
+      this.confN += 1;
+    }
     if (!Number.isFinite(raw)) {
+      this.dropFrame(false);
       this.state.tracking = f.t - this.lastSeen < 2000;
       return null;
     }
+    this.count(this.primary, true);
     this.lastSeen = f.t;
     this.state.tracking = true;
     this.updateHipDrop(f);
@@ -207,6 +309,8 @@ export class TechniqueEngine {
       }
     }
     this.checkContinuousRules(f);
+    if (this.o.confidence && (this.state.phase === "Down" || this.state.phase === "Bottom"))
+      for (const r of this.rules) if (r.phase === "Bottom" && r !== this.primary) this.count(r, Number.isFinite(this.ruleAngle(r, f, false)));
 
     const s = this.state;
     switch (s.phase) {
@@ -269,6 +373,7 @@ export class TechniqueEngine {
         // Up rules describe the top of the movement: keep the best value reached while rising, judge at the end
         if (phase !== "Up") continue;
         const raw = this.ruleAngle(r, f, false);
+        this.count(r, Number.isFinite(raw));
         if (!Number.isFinite(raw)) continue;
         const prev = this.upBest.get(r.rule_id);
         const better = r.min_angle != null ? Math.max(prev ?? -Infinity, raw) : Math.min(prev ?? Infinity, raw);
@@ -279,6 +384,7 @@ export class TechniqueEngine {
       let ma = this.ruleSmooth.get(r.rule_id);
       if (!ma) this.ruleSmooth.set(r.rule_id, (ma = this.makeSmoother()));
       const raw = this.ruleAngle(r, f, false);
+      this.count(r, Number.isFinite(raw));
       if (!Number.isFinite(raw)) continue;
       const v = ma.push(raw, f.t);
       const n = this.outOfRange(r, v) ? (this.persist.get(r.rule_id) ?? 0) + 1 : 0;
@@ -305,10 +411,20 @@ export class TechniqueEngine {
         const best = this.upBest.get(r.rule_id);
         if (best !== undefined && this.outOfRange(r, best)) this.violate(r, best, f);
       }
+    const certainty = this.o.confidence ? this.judgeCertainty() : null;
+    const withheld: WithheldViolation[] = [];
+    if (certainty)
+      for (const [rule_id, v] of [...this.repViolations.entries()]) {
+        const dropped = certainty.dropped.get(rule_id) ?? 0;
+        if (certainty.uncertain || dropped > this.o.maxDroppedFraction) {
+          withheld.push({ rule_id, severity: v.severity, message: v.message, dropped_fraction: dropped });
+          this.repViolations.delete(rule_id);
+        }
+      }
     const violated = [...this.repViolations.entries()].map(([rule_id, v]) => ({ rule_id, severity: v.severity, message: v.message }));
     const severities = violated.map((v) => v.severity);
     const score = repScore(severities);
-    const is_valid = reachedDepth && !severities.includes("High");
+    const is_valid = reachedDepth && !severities.includes("High") && !certainty?.uncertain;
     const errors: ErrorIn[] = [...this.repViolations.entries()].map(([rule_id, v]) => ({
       rule_id,
       measured_value: Math.round(v.value * 10) / 10,
@@ -317,7 +433,8 @@ export class TechniqueEngine {
     }));
     s.reps += 1;
     if (is_valid) s.validReps += 1;
-    if (!reachedDepth) s.partials += 1;
+    if (!reachedDepth && !certainty?.uncertain) s.partials += 1;
+    if (certainty?.uncertain) s.uncertainReps += 1;
     const rep: CompletedRep = {
       rep_number: s.reps,
       duration_ms: Math.round(f.t - this.repStart),
@@ -329,8 +446,26 @@ export class TechniqueEngine {
       is_valid,
       violated,
     };
+    if (certainty) {
+      rep.certainty = certainty.uncertain ? "uncertain" : "certain";
+      rep.confidence = Math.round(certainty.confidence * 100) / 100;
+      rep.withheld = withheld;
+      rep.coverage = Object.fromEntries([...certainty.dropped.entries()].map(([id, d]) => [id, Math.round((1 - d) * 1000) / 1000]));
+    }
     this.reset();
     return rep;
+  }
+
+  /** T2: share of dropped frames per rule in this rep, and whether the counting joint itself was unreliable. */
+  private judgeCertainty() {
+    const dropped = new Map<number, number>();
+    for (const [id, c] of this.frameCount) dropped.set(id, c.seen + c.dropped ? c.dropped / (c.seen + c.dropped) : 1);
+    const primaryDropped = dropped.get(this.primary.rule_id) ?? 1;
+    return {
+      dropped,
+      uncertain: primaryDropped > this.o.maxDroppedFraction,
+      confidence: this.confN ? this.confSum / this.confN : 0,
+    };
   }
 
   /** Back to Standing, dropping everything collected for the current movement. */
@@ -343,5 +478,8 @@ export class TechniqueEngine {
     this.bottomSnapshot.clear();
     this.upBest.clear();
     this.persist.clear();
+    this.frameCount.clear();
+    this.confSum = 0;
+    this.confN = 0;
   }
 }
