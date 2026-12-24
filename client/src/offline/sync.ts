@@ -5,6 +5,7 @@
  */
 import { api, ApiError, waitForJob } from "../api/client";
 import type { Job, SessionSummary, SetIn } from "../api/types";
+import type { RepMetrics } from "../engine/metrics";
 import { store } from "./db";
 
 export interface LocalSet extends SetIn {
@@ -12,6 +13,13 @@ export interface LocalSet extends SetIn {
   scores: number[]; // per-rep scores, for the local summary
   valid: number; // valid reps (BR-01)
   messages: string[]; // feedback shown, for the local summary
+  /**
+   * T2: reps counted as movements but not judged (the counting joint was not seen reliably). Kept here in full,
+   * on the device only: the V1 API has no "not judged" state, so they are not part of `reps` (the upload).
+   * Absent when there are none, which is always the case with the ruleConfidence flag off.
+   */
+  unjudged?: UnjudgedRep[];
+  metrics?: (RepMetrics | null)[]; // T3: per judged rep, aligned with `scores`; kept on the device, not uploaded
 }
 
 export interface LocalWorkout {
@@ -23,6 +31,20 @@ export interface LocalWorkout {
   finish: { status: "Done" | "Aborted"; endedAt: string; synced: boolean } | null;
   reportId: number | null;
   ownerId: number;
+}
+
+/** A rep that was counted but not judged (T2), with what the engine knew about it. */
+export interface UnjudgedRep {
+  /** its position among all reps of the set, as the live counter showed it */
+  live_rep_number: number;
+  duration_ms: number | null;
+  min_angle_deg: number | null;
+  max_angle_deg: number | null;
+  reached_depth: boolean;
+  /** mean confidence of the counting joint over the rep, 0..1 */
+  confidence: number | null;
+  /** violations seen on low-confidence frames, withheld without penalty */
+  withheld_rule_ids: number[];
 }
 
 type Listener = (w: LocalWorkout[]) => void;

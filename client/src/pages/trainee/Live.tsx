@@ -3,12 +3,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Coach, Cue } from "../../engine/coach";
 import { CompletedRep, TechniqueEngine } from "../../engine/engine";
+import { engineOptionsFromFlags } from "../../engine/flagOptions";
 import { report } from "../../lib/rum";
 import { cueLang, say, setSounds, setVoice, sfx, soundsOn, spokenLang, voiceOn, voicesReady } from "../../lib/speech";
+import { flag } from "../../lib/flags";
+import { ClipRecorder, saveClip } from "../../offline/clips";
 import { addSet, finishWorkout } from "../../offline/sync";
 import { drawSkeleton } from "../../vision/draw";
 import { PosePipeline, PipelineStats, shutdownPose } from "../../vision/poseClient";
-import { loadWorkout, saveWorkout } from "../../workout";
+import { loadWorkout, saveWorkout, setPayload } from "../../workout";
 
 export default function Live() {
   const nav = useNavigate();
@@ -21,6 +24,13 @@ export default function Live() {
   const reps = useRef<CompletedRep[]>([]);
   const setStart = useRef(new Date().toISOString());
   const shownMessages = useRef<string[]>([]);
+  // T4 (flag landmarkClips, off by default): landmarks of each set, kept on this device only
+  // flags are read once per screen (not on every render, which happens on every frame)
+  const [flagOpts] = useState(() => engineOptionsFromFlags());
+  // T2: with rule confidence on, corrections wait for the end of the rep (see CoachOptions.deferCorrections)
+  const [coachOpts] = useState(() => ({ deferCorrections: flagOpts.confidence === true }));
+  const [clipRecorder] = useState(() => (flag("landmarkClips") ? new ClipRecorder() : null));
+  const recorder = useRef<ClipRecorder | null>(clipRecorder);
 
   const [count, setCount] = useState(0);
   const [valid, setValid] = useState(0);
@@ -61,16 +71,16 @@ export default function Live() {
     pipe.current?.pause();
     const done = reps.current;
     reps.current = [];
+    const clip = recorder.current?.take();
     if (done.length) {
-      await addSet(w.localId, {
+      const saved = await addSet(w.localId, {
         exercise_id: item.exercise.exercise_id,
         started_at: setStart.current,
         ended_at: new Date().toISOString(),
-        reps: done.map(({ score: _s, is_valid: _v, violated: _vi, ...r }) => r),
-        scores: done.map((r) => r.score),
-        valid: done.filter((r) => r.is_valid).length,
+        ...setPayload(done),
         messages: shownMessages.current.splice(0),
       });
+      keepClip(clip, w.localId, saved.sets.length, item.exercise.exercise_id);
     }
     const st = pipe.current?.stats();
     if (st) {
@@ -102,20 +112,22 @@ export default function Live() {
   // start camera + model once
   useEffect(() => {
     if (!item || !video.current) return;
-    engine.current = new TechniqueEngine(item.exercise, { aspect: 4 / 3 });
-    coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current);
+    engine.current = new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...flagOpts });
+    coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current, coachOpts);
     const p = new PosePipeline(
       video.current,
       (r) => {
         const eng = engine.current!;
         const rep = eng.process({ image: r.image, world: r.world, t: r.t });
+        recorder.current?.push({ t: r.t, image: r.image, world: r.world });
         const c = canvas.current;
         if (c && video.current) {
           if (c.width !== video.current.videoWidth && video.current.videoWidth) {
             c.width = video.current.videoWidth;
             c.height = video.current.videoHeight;
           }
-          drawSkeleton(c, r.image, eng.state.feedback?.joints ?? []);
+          // with deferred corrections no joint is highlighted mid-rep either: it could be withheld at the end
+          drawSkeleton(c, r.image, coachOpts.deferCorrections ? [] : (eng.state.feedback?.joints ?? []));
         }
         // a new correction during the rep: one cue per rule per rep, then it fades (no endless repetition)
         const fb = eng.state.feedback;
@@ -130,6 +142,12 @@ export default function Live() {
           reps.current.push(rep);
           setCount(eng.state.reps);
           setValid(eng.state.validReps);
+          if (rep.certainty === "uncertain") {
+            // T2: counted as a movement but not judged; no praise, no pop, no correction
+            coach.current?.onRep(rep, eng.state.reps);
+            if (eng.state.reps >= item.target_reps) void endSetRef.current();
+            return;
+          }
           const good = rep.is_valid && rep.violated.length === 0;
           setFlash(good ? "good" : "bad");
           window.setTimeout(() => setFlash(null), 450);
@@ -161,7 +179,7 @@ export default function Live() {
       window.clearInterval(t);
       p.dispose();
     };
-  }, [item, showCue]);
+  }, [item, showCue, flagOpts, coachOpts]); // flagOpts / coachOpts never change (read once)
 
   // the phone may have no voice for the chosen language: speak (and show) the cues in one it has
   useEffect(() => {
@@ -169,20 +187,20 @@ export default function Live() {
       const l = spokenLang();
       if (l !== lang.current) {
         lang.current = l;
-        if (item) coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, l);
+        if (item) coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, l, coachOpts);
         setLangNote("לא נמצא קול עברי בטלפון, ולכן ההערות יוקראו באנגלית. אפשר להתקין קול עברי: הגדרות ← המרת טקסט לדיבור ← Google");
         window.setTimeout(() => setLangNote(null), 7000);
       }
     });
-  }, [item]);
+  }, [item, coachOpts]);
 
   // rest timer between sets
   useEffect(() => {
     if (rest === null) return;
     if (rest <= 0) {
       setRest(null);
-      engine.current = item ? new TechniqueEngine(item.exercise, { aspect: 4 / 3 }) : null;
-      coach.current = item ? new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current) : null;
+      engine.current = item ? new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...flagOpts }) : null;
+      coach.current = item ? new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current, coachOpts) : null;
       lastRule.current = null;
       setCount(0);
       setValid(0);
@@ -195,23 +213,23 @@ export default function Live() {
     if (rest <= 3) sfx.tick();
     const t = window.setTimeout(() => setRest(rest - 1), 1000);
     return () => window.clearTimeout(t);
-  }, [rest, item]);
+  }, [rest, item, flagOpts, coachOpts]);
 
   async function abort() {
     if (!w) return;
     if (!window.confirm("לסיים את האימון עכשיו?")) return;
     pipe.current?.pause();
+    const clip = recorder.current?.take();
     if (reps.current.length && item) {
-      await addSet(w.localId, {
+      const saved = await addSet(w.localId, {
         exercise_id: item.exercise.exercise_id,
         started_at: setStart.current,
         ended_at: new Date().toISOString(),
-        reps: reps.current.map(({ score: _s, is_valid: _v, violated: _vi, ...r }) => r),
-        scores: reps.current.map((r) => r.score),
-        valid: reps.current.filter((r) => r.is_valid).length,
+        ...setPayload(reps.current),
         messages: shownMessages.current.splice(0),
       });
       reps.current = [];
+      keepClip(clip, w.localId, saved.sets.length, item.exercise.exercise_id);
     }
     const lastExercise = w.index === w.items.length - 1 && w.setsDone + 1 >= (item?.target_sets ?? 0);
     await finishWorkout(w.localId, lastExercise ? "Done" : "Aborted");
@@ -332,4 +350,12 @@ function Confetti() {
       ))}
     </div>
   );
+}
+
+/** T4: stores a set's landmark clip on this device, in the background; a failure never affects the workout. */
+function keepClip(clip: ReturnType<ClipRecorder["take"]> | undefined, workoutLocalId: string, setNumber: number, exerciseId: number) {
+  if (!clip?.frames.length) return;
+  void saveClip({ workoutLocalId, setNumber, exerciseId }, clip.frames, clip.truncated).then((r) => {
+    if (!r.ok) console.warn("landmark clip not kept:", r.reason, r.detail ?? "");
+  });
 }

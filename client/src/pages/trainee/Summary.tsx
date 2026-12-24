@@ -16,7 +16,9 @@ export default function Summary() {
   if (!w) return <div className="card">טוען…</div>;
 
   const scores = w.sets.flatMap((s) => s.scores);
-  const total = w.sets.reduce((n, s) => n + s.reps.length, 0);
+  // every rep the live counter showed: judged reps (uploaded) + reps counted but not judged (T2, device only)
+  const unjudged = w.sets.reduce((n, s) => n + (s.unjudged?.length ?? 0), 0);
+  const total = w.sets.reduce((n, s) => n + s.reps.length, 0) + unjudged;
   const validReps = w.sets.reduce((n, s) => n + (s.valid ?? 0), 0);
   const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
   const counts = new Map<string, number>();
@@ -40,7 +42,19 @@ export default function Summary() {
         <div className="card kpi">
           חזרות תקינות<b className="num">{validReps}</b>
         </div>
+        {unjudged > 0 && (
+          <div className="card kpi">
+            לא נשפטו<b className="num" data-testid="summary-unjudged">{unjudged}</b>
+          </div>
+        )}
       </div>
+      {unjudged > 0 && (
+        <div className="muted small" data-testid="summary-unjudged-note">
+          {unjudged === 1
+            ? "חזרה אחת נספרה אבל לא נשפטה, כי המצלמה לא ראתה את המפרק בבירור. היא לא נכללת בציון ובחזרות התקינות, ונשמרת רק במכשיר."
+            : `${unjudged} חזרות נספרו אבל לא נשפטו, כי המצלמה לא ראתה את המפרק בבירור. הן לא נכללות בציון ובחזרות התקינות, ונשמרות רק במכשיר.`}
+        </div>
+      )}
       <div className="card">
         <h3>מה לשפר</h3>
         {top.length ? (

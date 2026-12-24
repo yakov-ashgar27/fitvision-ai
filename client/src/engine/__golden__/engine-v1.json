@@ -1,0 +1,418 @@
+{
+ "squat clean": {
+  "reps": [
+   {
+    "rep_number": 1,
+    "duration_ms": 1733,
+    "min_angle_deg": 85.4,
+    "max_angle_deg": 170,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   },
+   {
+    "rep_number": 2,
+    "duration_ms": 1500,
+    "min_angle_deg": 118.2,
+    "max_angle_deg": 170,
+    "reached_depth": false,
+    "errors": [
+     {
+      "rule_id": 1,
+      "measured_value": 118.2,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "רד עמוק יותר"
+     }
+    ],
+    "score": 85,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 1,
+      "severity": "Med",
+      "message": "רד עמוק יותר"
+     }
+    ]
+   },
+   {
+    "rep_number": 3,
+    "duration_ms": 1733,
+    "min_angle_deg": 85.6,
+    "max_angle_deg": 170,
+    "reached_depth": true,
+    "errors": [
+     {
+      "rule_id": 2,
+      "measured_value": 78.1,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "דחוף את הברכיים החוצה"
+     }
+    ],
+    "score": 70,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 2,
+      "severity": "High",
+      "message": "דחוף את הברכיים החוצה"
+     }
+    ]
+   },
+   {
+    "rep_number": 4,
+    "duration_ms": 1733,
+    "min_angle_deg": 85.4,
+    "max_angle_deg": 170,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   }
+  ],
+  "state": {
+   "phase": "Standing",
+   "reps": 4,
+   "validReps": 2,
+   "partials": 1,
+   "side": "both"
+  }
+ },
+ "squat noisy": {
+  "reps": [
+   {
+    "rep_number": 1,
+    "duration_ms": 1733,
+    "min_angle_deg": 85.6,
+    "max_angle_deg": 171.4,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   },
+   {
+    "rep_number": 2,
+    "duration_ms": 1567,
+    "min_angle_deg": 117.4,
+    "max_angle_deg": 170.2,
+    "reached_depth": false,
+    "errors": [
+     {
+      "rule_id": 1,
+      "measured_value": 117.4,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "רד עמוק יותר"
+     }
+    ],
+    "score": 85,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 1,
+      "severity": "Med",
+      "message": "רד עמוק יותר"
+     }
+    ]
+   },
+   {
+    "rep_number": 3,
+    "duration_ms": 1733,
+    "min_angle_deg": 85.8,
+    "max_angle_deg": 172.3,
+    "reached_depth": true,
+    "errors": [
+     {
+      "rule_id": 2,
+      "measured_value": 78,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "דחוף את הברכיים החוצה"
+     }
+    ],
+    "score": 70,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 2,
+      "severity": "High",
+      "message": "דחוף את הברכיים החוצה"
+     }
+    ]
+   },
+   {
+    "rep_number": 4,
+    "duration_ms": 1767,
+    "min_angle_deg": 84.9,
+    "max_angle_deg": 170.5,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   }
+  ],
+  "state": {
+   "phase": "Standing",
+   "reps": 4,
+   "validReps": 2,
+   "partials": 1,
+   "side": "both"
+  }
+ },
+ "squat dropout": {
+  "reps": [
+   {
+    "rep_number": 1,
+    "duration_ms": 1767,
+    "min_angle_deg": 85.4,
+    "max_angle_deg": 173.6,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   },
+   {
+    "rep_number": 2,
+    "duration_ms": 1767,
+    "min_angle_deg": 86.3,
+    "max_angle_deg": 170.9,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   },
+   {
+    "rep_number": 3,
+    "duration_ms": 1700,
+    "min_angle_deg": 85.3,
+    "max_angle_deg": 170.4,
+    "reached_depth": true,
+    "errors": [
+     {
+      "rule_id": 2,
+      "measured_value": 74.7,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "דחוף את הברכיים החוצה"
+     }
+    ],
+    "score": 70,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 2,
+      "severity": "High",
+      "message": "דחוף את הברכיים החוצה"
+     }
+    ]
+   }
+  ],
+  "state": {
+   "phase": "Standing",
+   "reps": 3,
+   "validReps": 2,
+   "partials": 0,
+   "side": "both"
+  }
+ },
+ "lunge noisy": {
+  "reps": [
+   {
+    "rep_number": 1,
+    "duration_ms": 1700,
+    "min_angle_deg": 88.9,
+    "max_angle_deg": 172.9,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   },
+   {
+    "rep_number": 2,
+    "duration_ms": 1767,
+    "min_angle_deg": 69.4,
+    "max_angle_deg": 169.4,
+    "reached_depth": true,
+    "errors": [
+     {
+      "rule_id": 3,
+      "measured_value": 69.4,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "שמור על זווית ישרה בברך הקדמית"
+     }
+    ],
+    "score": 85,
+    "is_valid": true,
+    "violated": [
+     {
+      "rule_id": 3,
+      "severity": "Med",
+      "message": "שמור על זווית ישרה בברך הקדמית"
+     }
+    ]
+   },
+   {
+    "rep_number": 3,
+    "duration_ms": 1700,
+    "min_angle_deg": 89.4,
+    "max_angle_deg": 171.3,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   }
+  ],
+  "state": {
+   "phase": "Standing",
+   "reps": 3,
+   "validReps": 3,
+   "partials": 0,
+   "side": "left"
+  }
+ },
+ "curl noisy": {
+  "reps": [
+   {
+    "rep_number": 1,
+    "duration_ms": 1900,
+    "min_angle_deg": 39.5,
+    "max_angle_deg": 172.7,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   },
+   {
+    "rep_number": 2,
+    "duration_ms": 1833,
+    "min_angle_deg": 40.3,
+    "max_angle_deg": 169.9,
+    "reached_depth": true,
+    "errors": [
+     {
+      "rule_id": 5,
+      "measured_value": 40.1,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "הצמד את המרפק לגוף"
+     }
+    ],
+    "score": 85,
+    "is_valid": true,
+    "violated": [
+     {
+      "rule_id": 5,
+      "severity": "Med",
+      "message": "הצמד את המרפק לגוף"
+     }
+    ]
+   },
+   {
+    "rep_number": 3,
+    "duration_ms": 1733,
+    "min_angle_deg": 89.1,
+    "max_angle_deg": 171.3,
+    "reached_depth": false,
+    "errors": [
+     {
+      "rule_id": 4,
+      "measured_value": 89.1,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "השלם את התנועה עד למעלה"
+     }
+    ],
+    "score": 95,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 4,
+      "severity": "Low",
+      "message": "השלם את התנועה עד למעלה"
+     }
+    ]
+   }
+  ],
+  "state": {
+   "phase": "Standing",
+   "reps": 3,
+   "validReps": 2,
+   "partials": 1,
+   "side": "left"
+  }
+ },
+ "press dropout": {
+  "reps": [
+   {
+    "rep_number": 1,
+    "duration_ms": 1700,
+    "min_angle_deg": 90.8,
+    "max_angle_deg": 171.4,
+    "reached_depth": true,
+    "errors": [
+     {
+      "rule_id": 7,
+      "measured_value": 157.5,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "יישר את הידיים עד הסוף"
+     }
+    ],
+    "score": 95,
+    "is_valid": true,
+    "violated": [
+     {
+      "rule_id": 7,
+      "severity": "Low",
+      "message": "יישר את הידיים עד הסוף"
+     }
+    ]
+   },
+   {
+    "rep_number": 2,
+    "duration_ms": 1567,
+    "min_angle_deg": 115.1,
+    "max_angle_deg": 170.3,
+    "reached_depth": false,
+    "errors": [
+     {
+      "rule_id": 6,
+      "measured_value": 115.1,
+      "occurred_at": "2028-03-05T10:00:00.000Z",
+      "feedback_text": "הורד את המשקולות עד גובה הכתפיים"
+     }
+    ],
+    "score": 85,
+    "is_valid": false,
+    "violated": [
+     {
+      "rule_id": 6,
+      "severity": "Med",
+      "message": "הורד את המשקולות עד גובה הכתפיים"
+     }
+    ]
+   },
+   {
+    "rep_number": 3,
+    "duration_ms": 1700,
+    "min_angle_deg": 89.6,
+    "max_angle_deg": 169.7,
+    "reached_depth": true,
+    "errors": [],
+    "score": 100,
+    "is_valid": true,
+    "violated": []
+   }
+  ],
+  "state": {
+   "phase": "Standing",
+   "reps": 3,
+   "validReps": 2,
+   "partials": 1,
+   "side": "both"
+  }
+ }
+}

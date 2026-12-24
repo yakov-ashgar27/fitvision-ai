@@ -24,7 +24,7 @@ export default defineConfig({
     },
   },
   projects: [
-    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /(workout|mediapipe)\.spec\.ts/ },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /(workout|mediapipe|p0-flags)\.spec\.ts/ },
     { name: "desktop", use: { ...devices["Desktop Chrome"] }, testMatch: /trainer\.spec\.ts/ },
   ],
   webServer: external

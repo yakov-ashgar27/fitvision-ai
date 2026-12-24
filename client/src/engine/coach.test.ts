@@ -50,3 +50,34 @@ describe("coach (varied cues, first-trial feedback)", () => {
     expect(c.onRep(rep(2), 9)?.text).toBe("Last one!");
   });
 });
+
+describe("coach with deferred corrections (T2, ruleConfidence flag)", () => {
+  const ex = () => new Coach("כפיפת מרפקים", CURL.rules, 10, "he", { deferCorrections: true });
+
+  it("gives no correction during the rep", () => {
+    expect(ex().onViolation(elbow.rule_id)).toBeNull();
+  });
+
+  it("gives the correction at the end of the rep, only for a violation that counts", () => {
+    const c = ex();
+    c.onViolation(elbow.rule_id); // seen mid-rep, deferred
+    const cue = c.onRep(rep(1, [elbow.rule_id]), 1);
+    expect(cue?.key).toBe(`rule-${elbow.rule_id}`);
+    expect(cue?.tone).toBe("warn");
+  });
+
+  it("a violation that was withheld (not in violated) never produces a correction", () => {
+    const c = ex();
+    c.onViolation(elbow.rule_id); // seen mid-rep on low-confidence data
+    const withheld = { ...rep(1, []), certainty: "certain" as const, withheld: [{ rule_id: elbow.rule_id, severity: "Med" as const, message: "", dropped_fraction: 0.5 }] };
+    const cue = c.onRep(withheld, 1);
+    expect(cue?.key).not.toBe(`rule-${elbow.rule_id}`);
+    expect(cue === null || cue.tone === "good").toBe(true);
+  });
+
+  it("without the option (V1) the correction is immediate and not repeated at the end", () => {
+    const c = new Coach("כפיפת מרפקים", CURL.rules, 10, "he");
+    expect(c.onViolation(elbow.rule_id)?.key).toBe(`rule-${elbow.rule_id}`);
+    expect(c.onRep(rep(1, [elbow.rule_id]), 1)?.key).not.toBe(`rule-${elbow.rule_id}`);
+  });
+});
