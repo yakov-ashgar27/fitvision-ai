@@ -1,4 +1,4 @@
-# CI 9d6ac81 on feature/p0-measurement-foundation
+# CI 395bfb2 on feature/p0-measurement-foundation
 | job | result |
 | --- | --- |
 | server | success |
