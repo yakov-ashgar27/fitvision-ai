@@ -168,15 +168,21 @@ describe("set stored on the device (Live screen)", () => {
       valid: v1.filter((r) => r.is_valid).length,
     });
   });
-  it("uncertain reps are counted separately and left out of scores and validity", () => {
+  it("uncertain reps are kept in full on the device, and left out of scores, validity and the upload", () => {
     const reps = run(
       SQUAT,
       dropVisibility(script("squat", [{ bottom: 85 }, { bottom: 85 }]), { seed: 9, landmarks: [25, 26], rate: 0.5, visibility: 0.55, from: repWindow(1)[0], to: repWindow(1)[1] }),
       { confidence: true },
     ).reps;
     const p = setPayload(reps);
-    expect(p.uncertain).toBe(1);
     expect(p.scores).toHaveLength(1);
     expect(p.reps).toHaveLength(1);
+    // the unjudged rep is not lost: it is kept in full on the device, with its place in the live count
+    expect(p.unjudged).toHaveLength(1);
+    expect(p.unjudged![0]).toMatchObject({ live_rep_number: 2, reached_depth: reps[1].reached_depth, min_angle_deg: reps[1].min_angle_deg });
+    expect(p.unjudged![0].confidence).toBeLessThan(0.9);
+    expect(p.unjudged![0].withheld_rule_ids).toEqual(reps[1].withheld!.map((w) => w.rule_id));
+    // every rep the counter showed is accounted for
+    expect(p.reps.length + p.unjudged!.length).toBe(reps.length);
   });
 });
