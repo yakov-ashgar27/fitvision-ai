@@ -1,4 +1,4 @@
-# CI b2c1276 on 3/merge
+# CI 370de6f on main
 | job | result |
 | --- | --- |
 | server | success |

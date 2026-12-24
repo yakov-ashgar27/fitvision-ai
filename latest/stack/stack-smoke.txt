@@ -1,4 +1,4 @@
-dashboard 200 61ms kpis {'active_trainees': 2, 'sessions_week': 8, 'avg_score_week': 95.7, 'reports_to_review': 22} alerts 2
+dashboard 200 78ms kpis {'active_trainees': 2, 'sessions_week': 8, 'avg_score_week': 95.7, 'reports_to_review': 22} alerts 2
 dashboard (cached) True 4ms
-pdf http 202 job finished 1.27s 69947 bytes
-xlsx http 202 job finished 0.63s 7339 bytes
+pdf http 202 job finished 1.60s 69953 bytes
+xlsx http 202 job finished 0.94s 7339 bytes

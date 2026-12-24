@@ -1,5 +1,5 @@
-#22 exporting manifest list sha256:f63bf52a9842b4663fbe0d5c65584cccf4d00d527d87f6531a281e2806d6b841 done
+#22 exporting manifest list sha256:8cff65f2361857ef2122bbeeb5dc1d6c157bc7b333b8f1cf2cf04c6e7cedc855 done
 #22 naming to docker.io/library/fv-cloud:latest done
 #22 unpacking to docker.io/library/fv-cloud:latest
-#22 unpacking to docker.io/library/fv-cloud:latest 6.1s done
-#22 DONE 51.0s
+#22 unpacking to docker.io/library/fv-cloud:latest 6.7s done
+#22 DONE 46.0s
