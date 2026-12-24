@@ -12,6 +12,13 @@ import { OneEuroFilter, OneEuroParams, Smoother } from "./filters";
 import { AngleSample, computeRepMetrics, MetricsOptions, RepMetrics } from "./metrics";
 import { angle, isLeft, Lm, meanVisibility, MIN_VISIBILITY, mirror, MovingAverage, visible } from "./geometry";
 
+/**
+ * Version of the engine's behaviour, recorded in evaluation reports (T5).
+ * 1.0.0: the engine at 93a808f. 1.1.0: adds the optional P0 options (filter, confidence, metrics); with all of
+ * them off the output is identical to 1.0.0 (golden.test.ts). Bump when any output can change.
+ */
+export const ENGINE_VERSION = "1.1.0";
+
 export type EnginePhase = "Standing" | "Down" | "Bottom" | "Up";
 export const SEVERITY_PENALTY: Record<Severity, number> = { Low: 5, Med: 15, High: 30 };
 const SEV_RANK: Record<Severity, number> = { Low: 1, Med: 2, High: 3 };
@@ -206,6 +213,11 @@ export class TechniqueEngine {
 
   private makeSmoother(): Smoother {
     return this.o.filter === "one-euro" ? new OneEuroFilter(this.o.oneEuro) : new MovingAverage(5);
+  }
+
+  /** Every option in effect, defaults included (no functions), for evaluation reports. */
+  get effectiveOptions(): Omit<EngineOptions, "now"> {
+    return JSON.parse(JSON.stringify(this.o)); // drops the clock function
   }
 
   get depth(): number {
