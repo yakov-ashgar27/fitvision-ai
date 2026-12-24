@@ -8,6 +8,7 @@
  * (found in the first real-phone trial: 217 ms and 317 ms "reps" while stepping into the frame).
  */
 import type { ErrorIn, Exercise, RepIn, Rule, Severity } from "../api/types";
+import { OneEuroFilter, OneEuroParams, Smoother } from "./filters";
 import { angle, isLeft, Lm, meanVisibility, mirror, MovingAverage, visible } from "./geometry";
 
 export type EnginePhase = "Standing" | "Down" | "Bottom" | "Up";
@@ -53,6 +54,12 @@ export interface EngineOptions {
   hipDropMin?: number;
   minRepMs?: number;
   minDescent?: number;
+  /**
+   * T1, feature flag `oneEuroFilter`: how joint angles are smoothed. "moving-average" (default) is the V1
+   * behaviour: a 5-frame mean. "one-euro" adapts its smoothing to the speed of the movement.
+   */
+  filter?: "moving-average" | "one-euro";
+  oneEuro?: Partial<OneEuroParams>;
   now?: () => Date;
 }
 
@@ -71,12 +78,12 @@ type Pts = [number, number, number];
 export class TechniqueEngine {
   readonly primary: Rule;
   private readonly rules: Rule[];
-  private readonly o: Required<Omit<EngineOptions, "now">> & { now: () => Date };
+  private readonly o: Required<Omit<EngineOptions, "now" | "oneEuro">> & { now: () => Date; oneEuro: Partial<OneEuroParams> };
   private readonly useHipDrop: boolean;
   state: EngineState;
 
-  private smooth = new MovingAverage(5);
-  private ruleSmooth = new Map<number, MovingAverage>();
+  private smooth: Smoother;
+  private ruleSmooth = new Map<number, Smoother>();
   private persist = new Map<number, number>();
   private repViolations = new Map<number, { severity: Severity; message: string; value: number }>();
   private minAngle = Infinity;
@@ -109,12 +116,19 @@ export class TechniqueEngine {
       hipDropMin: 0.6,
       minRepMs: 600,
       minDescent: 10,
+      filter: "moving-average",
+      oneEuro: {},
       now: () => new Date(),
       ...opts,
     };
+    this.smooth = this.makeSmoother();
     // front-view knee counting (squat) also requires the hips to drop (section 4.6)
     this.useHipDrop = exercise.camera_view === "Front" && [25, 26].includes(p.landmark_b);
     this.state = { phase: "Standing", angle: null, reps: 0, validReps: 0, partials: 0, tracking: false, side: "both", feedback: null };
+  }
+
+  private makeSmoother(): Smoother {
+    return this.o.filter === "one-euro" ? new OneEuroFilter(this.o.oneEuro) : new MovingAverage(5);
   }
 
   get depth(): number {
@@ -182,7 +196,7 @@ export class TechniqueEngine {
     this.lastSeen = f.t;
     this.state.tracking = true;
     this.updateHipDrop(f);
-    const a = this.smooth.push(raw);
+    const a = this.smooth.push(raw, f.t);
     this.state.angle = a;
     this.maxAngle = Math.max(this.maxAngle, a);
     if (this.state.phase !== "Standing") {
@@ -263,10 +277,10 @@ export class TechniqueEngine {
       }
       if (r.phase !== null && r.phase !== phase) continue;
       let ma = this.ruleSmooth.get(r.rule_id);
-      if (!ma) this.ruleSmooth.set(r.rule_id, (ma = new MovingAverage(5)));
+      if (!ma) this.ruleSmooth.set(r.rule_id, (ma = this.makeSmoother()));
       const raw = this.ruleAngle(r, f, false);
       if (!Number.isFinite(raw)) continue;
-      const v = ma.push(raw);
+      const v = ma.push(raw, f.t);
       const n = this.outOfRange(r, v) ? (this.persist.get(r.rule_id) ?? 0) + 1 : 0;
       this.persist.set(r.rule_id, n);
       if (n >= this.o.persistFrames) this.violate(r, v, f); // 3 consecutive frames (section 4.6, step 3)

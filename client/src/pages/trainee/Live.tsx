@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Coach, Cue } from "../../engine/coach";
 import { CompletedRep, TechniqueEngine } from "../../engine/engine";
+import { engineOptionsFromFlags } from "../../engine/flagOptions";
 import { report } from "../../lib/rum";
 import { cueLang, say, setSounds, setVoice, sfx, soundsOn, spokenLang, voiceOn, voicesReady } from "../../lib/speech";
 import { addSet, finishWorkout } from "../../offline/sync";
@@ -102,7 +103,7 @@ export default function Live() {
   // start camera + model once
   useEffect(() => {
     if (!item || !video.current) return;
-    engine.current = new TechniqueEngine(item.exercise, { aspect: 4 / 3 });
+    engine.current = new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...engineOptionsFromFlags() });
     coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current);
     const p = new PosePipeline(
       video.current,
@@ -181,7 +182,7 @@ export default function Live() {
     if (rest === null) return;
     if (rest <= 0) {
       setRest(null);
-      engine.current = item ? new TechniqueEngine(item.exercise, { aspect: 4 / 3 }) : null;
+      engine.current = item ? new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...engineOptionsFromFlags() }) : null;
       coach.current = item ? new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current) : null;
       lastRule.current = null;
       setCount(0);
