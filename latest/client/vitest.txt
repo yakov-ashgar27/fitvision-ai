@@ -5,7 +5,7 @@
 [90mstdout[2m | src/offline/clipPrecision.test.ts[2m > [22m[2mjoint angles after a clip round trip[2m > [22m[2mrule angles change by < 0.05° in 3D, and in 2D wherever the limb is visible as a segment (≥ 5% of the frame)
 [22m[39mmax rule-angle change after round trip: 3D 0.0308°, 2D (segments ≥ 5%) 0.0419°; shortest 2D segment seen 0.0014
 
- [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mjoint angles after a clip round trip[2m > [22mrule angles change by < 0.05° in 3D, and in 2D wherever the limb is visible as a segment (≥ 5% of the frame)[33m 347[2mms[22m[39m
+ [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mjoint angles after a clip round trip[2m > [22mrule angles change by < 0.05° in 3D, and in 2D wherever the limb is visible as a segment (≥ 5% of the frame)[33m 319[2mms[22m[39m
 [90mstdout[2m | src/offline/clipPrecision.test.ts[2m > [22m[2mjoint angles after a clip round trip[2m > [22m[2mstays small even for very short segments (worst case ≈ step / segment length)
 [22m[39mmax 3D angle change by segment length: 2 cm: 0.5559°, 5 cm: 0.2646°, 10 cm: 0.1133°, 40 cm: 0.0255°
 
@@ -16,8 +16,6 @@
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mthe engine replayed from a stored clip gives the live result[2m > [22mlunge, all P0 options: same reps, validity, violations; angles within 0.05°; metrics within 0.5 °/s and 1 ms
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mthe engine replayed from a stored clip gives the live result[2m > [22mcurl, V1: same reps, validity, violations; angles within 0.05°; metrics within 0.5 °/s and 1 ms
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mthe engine replayed from a stored clip gives the live result[2m > [22mcurl, all P0 options: same reps, validity, violations; angles within 0.05°; metrics within 0.5 °/s and 1 ms
- [32m✓[39m src/offline/clips.test.ts[2m > [22mclip codec[2m > [22mis lossless on already-quantized frames, compressed or not[33m 487[2mms[22m[39m
- [32m✓[39m src/offline/clips.test.ts[2m > [22mclip codec[2m > [22mclamps out-of-range values and keeps missing blocks missing
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mthe engine replayed from a stored clip gives the live result[2m > [22mpress, V1: same reps, validity, violations; angles within 0.05°; metrics within 0.5 °/s and 1 ms
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mthe engine replayed from a stored clip gives the live result[2m > [22mpress, all P0 options: same reps, validity, violations; angles within 0.05°; metrics within 0.5 °/s and 1 ms
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mcodec edge cases[2m > [22ma broken point (NaN / Infinity) decodes as not seen, not as a point at 0
@@ -25,6 +23,8 @@
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mcodec edge cases[2m > [22mmissing visibility means fully visible, as in the engine
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mcodec edge cases[2m > [22mtimestamps: kept to 0.1 ms, never negative, clamped beyond ~119 h
  [32m✓[39m src/offline/clipPrecision.test.ts[2m > [22mcodec edge cases[2m > [22mextreme coordinates are clamped to the stored range, not wrapped around
+ [32m✓[39m src/offline/clips.test.ts[2m > [22mclip codec[2m > [22mis lossless on already-quantized frames, compressed or not[33m 473[2mms[22m[39m
+ [32m✓[39m src/offline/clips.test.ts[2m > [22mclip codec[2m > [22mclamps out-of-range values and keeps missing blocks missing
  [32m✓[39m src/offline/clips.test.ts[2m > [22mclip codec[2m > [22mis deterministic
  [32m✓[39m src/offline/clips.test.ts[2m > [22mclip codec[2m > [22mdetects damaged data (integrity check)
 [90mstdout[2m | src/offline/clips.test.ts[2m > [22m[2mclip codec[2m > [22m[2mstores about 0.5 KB per frame before compression and much less after
@@ -34,6 +34,7 @@
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22msaves, lists and loads a clip; the metadata carries no personal data
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mnever returns an expired clip and deletes it
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mexpiry boundary: available until the last millisecond, gone exactly at expiresAt
+ [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mretention can be configured
  [32m✓[39m src/engine/confidence.test.ts[2m > [22mT2 confidence: clean data is judged exactly as before[2m > [22msquat: same reps as V1, every rep certain with full coverage
  [32m✓[39m src/engine/confidence.test.ts[2m > [22mT2 confidence: clean data is judged exactly as before[2m > [22mlunge: same reps as V1, every rep certain with full coverage
  [32m✓[39m src/engine/confidence.test.ts[2m > [22mT2 confidence: clean data is judged exactly as before[2m > [22mcurl: same reps as V1, every rep certain with full coverage
@@ -49,13 +50,13 @@
  [32m✓[39m src/engine/confidence.test.ts[2m > [22mV1 upload format[2m > [22mwithout uncertain reps the upload is unchanged
  [32m✓[39m src/engine/confidence.test.ts[2m > [22mset stored on the device (Live screen)[2m > [22mwith the flag off it is what V1 stored
  [32m✓[39m src/engine/confidence.test.ts[2m > [22mset stored on the device (Live screen)[2m > [22muncertain reps are kept in full on the device, and left out of scores, validity and the upload
- [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mretention can be configured
- [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mlimit boundary: a total exactly at maxTotalBytes is allowed, one byte over evicts[33m 314[2mms[22m[39m
+ [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mlimit boundary: a total exactly at maxTotalBytes is allowed, one byte over evicts[33m 304[2mms[22m[39m
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mdeleting something that does not exist is harmless
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mpurges expired clips when another one is saved
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mdeletes one clip, the clips of a workout, or everything
- [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mkeeps the total under maxTotalBytes by evicting the oldest clips[33m 305[2mms[22m[39m
+ [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mkeeps the total under maxTotalBytes by evicting the oldest clips
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mrefuses a clip larger than maxClipBytes and an empty clip
+ [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mrefuses to write when the device is nearly full, and writes nothing
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics on a known movement[2m > [22mmeasures tempo and peak velocity exactly (hold band 0°)
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics on a known movement[2m > [22mthe default 5° band adds the slow approach to the hold, and the phases still add up
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics on a known movement[2m > [22mis deterministic and does not modify its input
@@ -66,12 +67,11 @@
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mare absent with the flag off
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mmatch the synthetic squat: phases add up to the rep, peak speed close to the unfiltered peak
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mpeak velocity does not depend on the live filter (it is computed afterwards with a centred window)
- [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mare robust to tracking noise: mean bias of the peak under 6%, also on slow reps (40 noisy reps per case)[33m 421[2mms[22m[39m
+ [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mare robust to tracking noise: mean bias of the peak under 6%, also on slow reps (40 noisy reps per case)[33m 506[2mms[22m[39m
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mscale with the speed of the movement: a rep twice as slow takes about twice as long and is about half as fast
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mare identical on repeated runs
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mwork for a side-view exercise
  [32m✓[39m src/engine/metrics.test.ts[2m > [22mT3 metrics from the engine (flag repMetrics)[2m > [22mare kept with the set on the device, aligned with the scores, and never in the uploaded reps
- [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mrefuses to write when the device is nearly full, and writes nothing
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mreports a quota error from the browser instead of throwing, leaving nothing half-written
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mdegrades safely when IndexedDB is not available
  [32m✓[39m src/offline/clips.test.ts[2m > [22mlocal clip storage[2m > [22mreports a corrupt clip instead of returning wrong landmarks
@@ -132,7 +132,7 @@
  [32m✓[39m src/lib/flags.test.ts[2m > [22mfeature flags[2m > [22ma stored boolean overrides the default, both ways
  [32m✓[39m src/lib/flags.test.ts[2m > [22mfeature flags[2m > [22ma non-boolean stored value is ignored
  [32m✓[39m src/lib/flags.test.ts[2m > [22mfeature flags[2m > [22mfall back to defaults when the stored value is unreadable
- [32m✓[39m src/offline/sync.test.ts[2m > [22moffline queue (NFR-12)[2m > [22mlinks the summary to a report built by the background worker[33m 305[2mms[22m[39m
+ [32m✓[39m src/offline/sync.test.ts[2m > [22moffline queue (NFR-12)[2m > [22mlinks the summary to a report built by the background worker[33m 309[2mms[22m[39m
  [32m✓[39m src/pages/Login.test.tsx[2m > [22mLogin[2m > [22mshows the server's Hebrew error message
  [32m✓[39m src/pages/trainee/Setup.test.ts[2m > [22msetup body check (R-02)[2m > [22mfront view needs both sides
  [32m✓[39m src/pages/trainee/Setup.test.ts[2m > [22msetup body check (R-02)[2m > [22mside view is satisfied by the side facing the camera
@@ -140,20 +140,20 @@
  [32m✓[39m src/components/Skeleton.test.tsx[2m > [22mSkeleton[2m > [22mrenders placeholders marked as busy
  [32m✓[39m src/eval/eval.test.ts[2m > [22mcanonical JSON and content hash[2m > [22mignore key order
  [32m✓[39m src/eval/eval.test.ts[2m > [22mcanonical JSON and content hash[2m > [22mhash is stable across runs and runtimes (fixed FNV-1a 64 test vector)
- [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mis deterministic: repeated runs give byte-identical reports[33m 7727[2mms[22m[39m
- [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mrecords engine version, exercise definitions, dataset id and parameters[33m 2456[2mms[22m[39m
+ [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mis deterministic: repeated runs give byte-identical reports[33m 8596[2mms[22m[39m
+ [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mrecords engine version, exercise definitions, dataset id and parameters[33m 2759[2mms[22m[39m
  [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22man exercise definition change changes its hash (reports pin the exact rules used)
- [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mdataset id depends on content only (not key order or description)[33m 6735[2mms[22m[39m
- [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mscores rep counting and per-rule detection against labels (V1 on the synthetic set)[33m 1446[2mms[22m[39m
+ [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mdataset id depends on content only (not key order or description)[33m 7449[2mms[22m[39m
+ [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mscores rep counting and per-rule detection against labels (V1 on the synthetic set)[33m 1408[2mms[22m[39m
  [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mcounts false positives, false negatives and count errors correctly
  [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mrejects invalid datasets and missing exercises
- [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mis independent of production services: no network calls, no network code[33m 1276[2mms[22m[39m
+ [32m✓[39m src/eval/eval.test.ts[2m > [22moffline evaluation runner[2m > [22mis independent of production services: no network calls, no network code[33m 1360[2mms[22m[39m
  [32m✓[39m src/eval/eval.test.ts[2m > [22manonymized export for labelling[2m > [22mkeeps only the exercise id, relative timestamps and x/y/z/visibility
  [32m✓[39m src/eval/eval.test.ts[2m > [22manonymized export for labelling[2m > [22mderives the clip id from the content, so the same landmarks always get the same id
  [32m✓[39m src/eval/eval.test.ts[2m > [22manonymized export for labelling[2m > [22man exported clip can be evaluated
 
 [2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
 [2m      Tests [22m [1m[32m141 passed[39m[22m[90m (141)[39m
-[2m   Start at [22m 17:35:19
-[2m   Duration [22m 22.72s[2m (transform 596ms, setup 689ms, collect 3.63s, tests 25.01s, environment 3.48s, prepare 806ms)[22m
+[2m   Start at [22m 17:35:43
+[2m   Duration [22m 24.97s[2m (transform 636ms, setup 639ms, collect 3.98s, tests 27.14s, environment 3.86s, prepare 856ms)[22m
 
