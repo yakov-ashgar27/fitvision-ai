@@ -25,7 +25,10 @@ export default function Live() {
   const setStart = useRef(new Date().toISOString());
   const shownMessages = useRef<string[]>([]);
   // T4 (flag landmarkClips, off by default): landmarks of each set, kept on this device only
-  // read once per screen (not on every render, which happens on every frame)
+  // flags are read once per screen (not on every render, which happens on every frame)
+  const [flagOpts] = useState(() => engineOptionsFromFlags());
+  // T2: with rule confidence on, corrections wait for the end of the rep (see CoachOptions.deferCorrections)
+  const [coachOpts] = useState(() => ({ deferCorrections: flagOpts.confidence === true }));
   const [clipRecorder] = useState(() => (flag("landmarkClips") ? new ClipRecorder() : null));
   const recorder = useRef<ClipRecorder | null>(clipRecorder);
 
@@ -109,8 +112,8 @@ export default function Live() {
   // start camera + model once
   useEffect(() => {
     if (!item || !video.current) return;
-    engine.current = new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...engineOptionsFromFlags() });
-    coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current);
+    engine.current = new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...flagOpts });
+    coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current, coachOpts);
     const p = new PosePipeline(
       video.current,
       (r) => {
@@ -123,7 +126,8 @@ export default function Live() {
             c.width = video.current.videoWidth;
             c.height = video.current.videoHeight;
           }
-          drawSkeleton(c, r.image, eng.state.feedback?.joints ?? []);
+          // with deferred corrections no joint is highlighted mid-rep either: it could be withheld at the end
+          drawSkeleton(c, r.image, coachOpts.deferCorrections ? [] : (eng.state.feedback?.joints ?? []));
         }
         // a new correction during the rep: one cue per rule per rep, then it fades (no endless repetition)
         const fb = eng.state.feedback;
@@ -175,7 +179,7 @@ export default function Live() {
       window.clearInterval(t);
       p.dispose();
     };
-  }, [item, showCue]);
+  }, [item, showCue, flagOpts, coachOpts]); // flagOpts / coachOpts never change (read once)
 
   // the phone may have no voice for the chosen language: speak (and show) the cues in one it has
   useEffect(() => {
@@ -183,20 +187,20 @@ export default function Live() {
       const l = spokenLang();
       if (l !== lang.current) {
         lang.current = l;
-        if (item) coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, l);
+        if (item) coach.current = new Coach(item.exercise.name, item.exercise.rules, item.target_reps, l, coachOpts);
         setLangNote("לא נמצא קול עברי בטלפון, ולכן ההערות יוקראו באנגלית. אפשר להתקין קול עברי: הגדרות ← המרת טקסט לדיבור ← Google");
         window.setTimeout(() => setLangNote(null), 7000);
       }
     });
-  }, [item]);
+  }, [item, coachOpts]);
 
   // rest timer between sets
   useEffect(() => {
     if (rest === null) return;
     if (rest <= 0) {
       setRest(null);
-      engine.current = item ? new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...engineOptionsFromFlags() }) : null;
-      coach.current = item ? new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current) : null;
+      engine.current = item ? new TechniqueEngine(item.exercise, { aspect: 4 / 3, ...flagOpts }) : null;
+      coach.current = item ? new Coach(item.exercise.name, item.exercise.rules, item.target_reps, lang.current, coachOpts) : null;
       lastRule.current = null;
       setCount(0);
       setValid(0);
@@ -209,7 +213,7 @@ export default function Live() {
     if (rest <= 3) sfx.tick();
     const t = window.setTimeout(() => setRest(rest - 1), 1000);
     return () => window.clearTimeout(t);
-  }, [rest, item]);
+  }, [rest, item, flagOpts, coachOpts]);
 
   async function abort() {
     if (!w) return;

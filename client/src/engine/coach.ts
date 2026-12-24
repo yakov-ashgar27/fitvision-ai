@@ -84,6 +84,16 @@ const pick = (() => {
 
 const toneOf = (s: Severity): Tone => (s === "High" ? "bad" : s === "Med" ? "warn" : "info");
 
+export interface CoachOptions {
+  /**
+   * T2 (on together with the ruleConfidence flag): no corrective cue during the rep. A violation seen mid-rep
+   * may be withheld when the rep ends (its joints were not seen reliably), or the whole rep may be uncertain, and a
+   * correction already spoken cannot be taken back. So corrections wait for the end of the rep and are given only
+   * for violations that count. Off (V1): a correction is given as soon as the violation is seen.
+   */
+  deferCorrections?: boolean;
+}
+
 export class Coach {
   private shownThisRep = new Set<number>();
   private praiseEvery = 1;
@@ -94,6 +104,7 @@ export class Coach {
     private readonly rules: Rule[],
     private readonly target: number,
     private readonly lang: Lang = "he",
+    private readonly opts: CoachOptions = {},
   ) {}
 
   private ruleOptions(rule: Rule): string[] {
@@ -102,8 +113,12 @@ export class Coach {
     return [rule.error_message, ...(RULE_VARIANTS[name] ?? [])];
   }
 
-  /** A rule was just violated during the rep: one cue per rule per rep. */
+  /** A rule was just violated during the rep: one cue per rule per rep (none when corrections are deferred). */
   onViolation(ruleId: number): Cue | null {
+    return this.opts.deferCorrections ? null : this.correction(ruleId);
+  }
+
+  private correction(ruleId: number): Cue | null {
     if (this.shownThisRep.has(ruleId)) return null;
     this.shownThisRep.add(ruleId);
     const rule = this.rules.find((r) => r.rule_id === ruleId);
@@ -128,7 +143,7 @@ export class Coach {
     if (rep.violated.length) {
       this.goodStreak = 0;
       const unseen = rep.violated.find((v) => !shown.has(v.rule_id));
-      if (unseen) return this.onViolation(unseen.rule_id);
+      if (unseen) return this.correction(unseen.rule_id);
       if (notExtended) return { text: pick(`extend-${this.lang}`, extend.texts), tone: "info", key: "extend" };
       return null;
     }
