@@ -9,6 +9,7 @@
  */
 import type { ErrorIn, Exercise, RepIn, Rule, Severity } from "../api/types";
 import { OneEuroFilter, OneEuroParams, Smoother } from "./filters";
+import { AngleSample, computeRepMetrics, MetricsOptions, RepMetrics } from "./metrics";
 import { angle, isLeft, Lm, meanVisibility, MIN_VISIBILITY, mirror, MovingAverage, visible } from "./geometry";
 
 export type EnginePhase = "Standing" | "Down" | "Bottom" | "Up";
@@ -58,6 +59,8 @@ export interface CompletedRep extends RepIn {
   withheld?: WithheldViolation[];
   /** per rule id: share of its frames in this rep that were judged (not dropped), 0..1 */
   coverage?: Record<number, number>;
+  /** T3, only with the `metrics` option: tempo and peak angular velocity of the counting joint (metrics.ts) */
+  metrics?: RepMetrics;
 }
 
 export interface EngineState {
@@ -97,6 +100,9 @@ export interface EngineOptions {
   confidence?: boolean;
   minConfidence?: number;
   maxDroppedFraction?: number;
+  /** T3, feature flag `repMetrics`: compute RepMetrics for every rep (see metrics.ts for the definitions) */
+  metrics?: boolean;
+  metricsOptions?: Partial<MetricsOptions>;
   now?: () => Date;
 }
 
@@ -132,7 +138,13 @@ type Pts = [number, number, number];
 export class TechniqueEngine {
   readonly primary: Rule;
   private readonly rules: Rule[];
-  private readonly o: Required<Omit<EngineOptions, "now" | "oneEuro">> & { now: () => Date; oneEuro: Partial<OneEuroParams> };
+  private readonly o: Required<Omit<EngineOptions, "now" | "oneEuro" | "metricsOptions">> & {
+    now: () => Date;
+    oneEuro: Partial<OneEuroParams>;
+    metricsOptions: Partial<MetricsOptions>;
+  };
+  /** T3: unsmoothed counting-joint angle of every usable frame of the current rep (metrics.ts says why) */
+  private samples: AngleSample[] = [];
   private readonly visMin: number;
   /** T2: per rule, frames seen and dropped during the current rep */
   private frameCount = new Map<number, { seen: number; dropped: number }>();
@@ -180,6 +192,8 @@ export class TechniqueEngine {
       confidence: false,
       minConfidence: 0.6,
       maxDroppedFraction: 0.3,
+      metrics: false,
+      metricsOptions: {},
       now: () => new Date(),
       ...opts,
     };
@@ -308,6 +322,8 @@ export class TechniqueEngine {
         for (const r of this.rules) if (r.phase === "Bottom" && r !== this.primary) this.bottomSnapshot.set(r.rule_id, this.ruleAngle(r, f, false));
       }
     }
+    // T3: the frame that starts the rep, every frame of it, and the frame that ends it
+    if (this.o.metrics && (this.state.phase !== "Standing" || a < this.o.downBelow)) this.samples.push({ t: f.t, a: raw });
     this.checkContinuousRules(f);
     if (this.o.confidence && (this.state.phase === "Down" || this.state.phase === "Bottom"))
       for (const r of this.rules) if (r.phase === "Bottom" && r !== this.primary) this.count(r, Number.isFinite(this.ruleAngle(r, f, false)));
@@ -446,6 +462,7 @@ export class TechniqueEngine {
       is_valid,
       violated,
     };
+    if (this.o.metrics) rep.metrics = computeRepMetrics(this.samples, this.o.metricsOptions);
     if (certainty) {
       rep.certainty = certainty.uncertain ? "uncertain" : "certain";
       rep.confidence = Math.round(certainty.confidence * 100) / 100;
@@ -479,6 +496,7 @@ export class TechniqueEngine {
     this.upBest.clear();
     this.persist.clear();
     this.frameCount.clear();
+    this.samples = [];
     this.confSum = 0;
     this.confN = 0;
   }

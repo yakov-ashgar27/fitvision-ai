@@ -5,6 +5,7 @@
  */
 import { api, ApiError, waitForJob } from "../api/client";
 import type { Job, SessionSummary, SetIn } from "../api/types";
+import type { RepMetrics } from "../engine/metrics";
 import { store } from "./db";
 
 export interface LocalSet extends SetIn {
@@ -13,6 +14,7 @@ export interface LocalSet extends SetIn {
   valid: number; // valid reps (BR-01)
   messages: string[]; // feedback shown, for the local summary
   uncertain?: number; // T2: reps seen but not judged (low confidence); kept on the device, not uploaded
+  metrics?: (RepMetrics | null)[]; // T3: per judged rep, aligned with `scores`; kept on the device, not uploaded
 }
 
 export interface LocalWorkout {

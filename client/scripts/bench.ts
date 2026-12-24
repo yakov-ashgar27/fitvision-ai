@@ -27,6 +27,8 @@ export const CONFIGS: Record<string, EngineOptions> = {
   "T1 one-euro": { filter: "one-euro" },
   "T2 confidence": { confidence: true },
   "T1 + T2": { filter: "one-euro", confidence: true },
+  "T3 metrics": { metrics: true },
+  "T1 + T2 + T3": { filter: "one-euro", confidence: true, metrics: true },
 };
 
 perFrameUs({}, 5); // warm-up (JIT)

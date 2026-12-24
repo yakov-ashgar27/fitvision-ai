@@ -6,5 +6,6 @@ export function engineOptionsFromFlags(f: Record<FlagName, boolean> = flags()): 
   const o: EngineOptions = {};
   if (f.oneEuroFilter) o.filter = "one-euro";
   if (f.ruleConfidence) o.confidence = true;
+  if (f.repMetrics) o.metrics = true;
   return o;
 }

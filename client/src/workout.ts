@@ -57,5 +57,7 @@ export function setPayload(done: CompletedRep[]) {
     scores: judged.map((r) => r.score),
     valid: judged.filter((r) => r.is_valid).length,
     ...(uncertain ? { uncertain } : {}),
+    // T3: per judged rep, aligned with `scores`; device only (sync uploads the V1 fields alone)
+    ...(judged.some((r) => r.metrics) ? { metrics: judged.map((r) => r.metrics ?? null) } : {}),
   };
 }

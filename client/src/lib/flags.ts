@@ -11,6 +11,8 @@ export const FLAG_DEFAULTS = {
   oneEuroFilter: false,
   /** T2: rule confidence, withheld violations and "uncertain" reps */
   ruleConfidence: false,
+  /** T3: tempo and peak angular velocity per rep (kept on the device; not uploaded until the V2 API) */
+  repMetrics: false,
 } as const;
 
 export type FlagName = keyof typeof FLAG_DEFAULTS;
