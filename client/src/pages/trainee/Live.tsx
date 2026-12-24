@@ -25,7 +25,9 @@ export default function Live() {
   const setStart = useRef(new Date().toISOString());
   const shownMessages = useRef<string[]>([]);
   // T4 (flag landmarkClips, off by default): landmarks of each set, kept on this device only
-  const recorder = useRef<ClipRecorder | null>(flag("landmarkClips") ? new ClipRecorder() : null);
+  // read once per screen (not on every render, which happens on every frame)
+  const [clipRecorder] = useState(() => (flag("landmarkClips") ? new ClipRecorder() : null));
+  const recorder = useRef<ClipRecorder | null>(clipRecorder);
 
   const [count, setCount] = useState(0);
   const [valid, setValid] = useState(0);

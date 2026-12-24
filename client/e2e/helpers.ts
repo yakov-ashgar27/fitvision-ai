@@ -9,6 +9,13 @@ export async function replay(page: Page, kind: Kind, reps: RepScript[]) {
   }, frames);
 }
 
+/** Feeds prepared frames (e.g. with simulated occlusion) into the app pipeline instead of the camera model. */
+export async function replayFrames(page: Page, frames: { t: number; image: unknown; world: unknown }[]) {
+  await page.addInitScript((data) => {
+    (window as any).__FV_TEST_FRAMES__ = data;
+  }, frames);
+}
+
 export async function register(page: Page, email: string, role: "Trainee" | "Trainer" = "Trainee") {
   await page.goto("/register");
   if (role === "Trainer") await page.getByLabel("מאמן כושר").check();
