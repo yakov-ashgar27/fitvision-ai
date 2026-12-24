@@ -34,3 +34,22 @@ export const CONFIGS: Record<string, EngineOptions> = {
 perFrameUs({}, 5); // warm-up (JIT)
 console.log(`${frames.length} frames per round, median of 15 rounds`);
 for (const [name, o] of Object.entries(CONFIGS)) console.log(`${name.padEnd(36)} ${perFrameUs(o).toFixed(2)} µs/frame`);
+
+// ---------- T4: landmark clips ----------
+import { encodeClip, quantizeFrame } from "../src/offline/clipCodec";
+{
+  const minute = addNoise(script("squat", Array(22).fill({ bottom: 85 })), { seed: 2, imageSigma: 0.003, worldSigma: 0.008 }).slice(0, 1800);
+  const clean = script("squat", Array(22).fill({ bottom: 85 })).slice(0, 1800);
+  const t0 = performance.now();
+  for (let k = 0; k < 5; k++) for (const f of minute) quantizeFrame(f);
+  const qUs = ((performance.now() - t0) * 1000) / (5 * minute.length);
+  const q = minute.map(quantizeFrame);
+  const t1 = performance.now();
+  const raw = await encodeClip(q, { compress: false });
+  const gz = await encodeClip(q, { compress: true });
+  const encMs = performance.now() - t1;
+  const gzClean = await encodeClip(clean.map(quantizeFrame), { compress: true });
+  console.log(`T4 quantize while recording           ${qUs.toFixed(2)} µs/frame`);
+  console.log(`T4 encode 1 min (raw + gzip)           ${encMs.toFixed(0)} ms, after the set`);
+  console.log(`T4 1 min @30 fps: raw ${(raw.bytes.length / 1024).toFixed(0)} KB, gzip ${(gz.bytes.length / 1024).toFixed(0)} KB (jittered), ${(gzClean.bytes.length / 1024).toFixed(0)} KB (clean synthetic)`);
+}

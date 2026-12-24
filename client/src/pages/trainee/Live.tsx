@@ -6,6 +6,8 @@ import { CompletedRep, TechniqueEngine } from "../../engine/engine";
 import { engineOptionsFromFlags } from "../../engine/flagOptions";
 import { report } from "../../lib/rum";
 import { cueLang, say, setSounds, setVoice, sfx, soundsOn, spokenLang, voiceOn, voicesReady } from "../../lib/speech";
+import { flag } from "../../lib/flags";
+import { ClipRecorder, saveClip } from "../../offline/clips";
 import { addSet, finishWorkout } from "../../offline/sync";
 import { drawSkeleton } from "../../vision/draw";
 import { PosePipeline, PipelineStats, shutdownPose } from "../../vision/poseClient";
@@ -22,6 +24,8 @@ export default function Live() {
   const reps = useRef<CompletedRep[]>([]);
   const setStart = useRef(new Date().toISOString());
   const shownMessages = useRef<string[]>([]);
+  // T4 (flag landmarkClips, off by default): landmarks of each set, kept on this device only
+  const recorder = useRef<ClipRecorder | null>(flag("landmarkClips") ? new ClipRecorder() : null);
 
   const [count, setCount] = useState(0);
   const [valid, setValid] = useState(0);
@@ -62,14 +66,16 @@ export default function Live() {
     pipe.current?.pause();
     const done = reps.current;
     reps.current = [];
+    const clip = recorder.current?.take();
     if (done.length) {
-      await addSet(w.localId, {
+      const saved = await addSet(w.localId, {
         exercise_id: item.exercise.exercise_id,
         started_at: setStart.current,
         ended_at: new Date().toISOString(),
         ...setPayload(done),
         messages: shownMessages.current.splice(0),
       });
+      keepClip(clip, w.localId, saved.sets.length, item.exercise.exercise_id);
     }
     const st = pipe.current?.stats();
     if (st) {
@@ -108,6 +114,7 @@ export default function Live() {
       (r) => {
         const eng = engine.current!;
         const rep = eng.process({ image: r.image, world: r.world, t: r.t });
+        recorder.current?.push({ t: r.t, image: r.image, world: r.world });
         const c = canvas.current;
         if (c && video.current) {
           if (c.width !== video.current.videoWidth && video.current.videoWidth) {
@@ -206,8 +213,9 @@ export default function Live() {
     if (!w) return;
     if (!window.confirm("לסיים את האימון עכשיו?")) return;
     pipe.current?.pause();
+    const clip = recorder.current?.take();
     if (reps.current.length && item) {
-      await addSet(w.localId, {
+      const saved = await addSet(w.localId, {
         exercise_id: item.exercise.exercise_id,
         started_at: setStart.current,
         ended_at: new Date().toISOString(),
@@ -215,6 +223,7 @@ export default function Live() {
         messages: shownMessages.current.splice(0),
       });
       reps.current = [];
+      keepClip(clip, w.localId, saved.sets.length, item.exercise.exercise_id);
     }
     const lastExercise = w.index === w.items.length - 1 && w.setsDone + 1 >= (item?.target_sets ?? 0);
     await finishWorkout(w.localId, lastExercise ? "Done" : "Aborted");
@@ -337,3 +346,10 @@ function Confetti() {
   );
 }
 
+/** T4: stores a set's landmark clip on this device, in the background; a failure never affects the workout. */
+function keepClip(clip: ReturnType<ClipRecorder["take"]> | undefined, workoutLocalId: string, setNumber: number, exerciseId: number) {
+  if (!clip?.frames.length) return;
+  void saveClip({ workoutLocalId, setNumber, exerciseId }, clip.frames, clip.truncated).then((r) => {
+    if (!r.ok) console.warn("landmark clip not kept:", r.reason, r.detail ?? "");
+  });
+}

@@ -13,6 +13,8 @@ export const FLAG_DEFAULTS = {
   ruleConfidence: false,
   /** T3: tempo and peak angular velocity per rep (kept on the device; not uploaded until the V2 API) */
   repMetrics: false,
+  /** T4: keep each set's pose landmarks (never video) on this device, 7 days, max 50 MB; never uploaded */
+  landmarkClips: false,
 } as const;
 
 export type FlagName = keyof typeof FLAG_DEFAULTS;
