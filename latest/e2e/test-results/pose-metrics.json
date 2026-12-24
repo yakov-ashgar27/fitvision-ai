@@ -1,12 +1,12 @@
 {
-  "fps": 2,
-  "p50": "634",
-  "p95": "6110",
-  "meta": "model: lite / GPU\nFPS: 2\nlatency p50/p95: 634 / 6110 ms\nlandmarks: 33\nמודל Lite (GPU) מוכן",
+  "fps": 4,
+  "p50": "299",
+  "p95": "334",
+  "meta": "model: lite / GPU\nFPS: 4\nlatency p50/p95: 299 / 334 ms\nlandmarks: 33\nמודל Lite (GPU) מוכן",
   "logs": [
-    "I1224 14:05:59.368000 2136208 gl_context.cc:407] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL",
-    "W1224 14:05:59.368999 2136208 gl_context.cc:1118] OpenGL error checking is disabled",
+    "I1224 17:37:21.951000 2136208 gl_context.cc:407] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL",
+    "W1224 17:37:21.952000 2136208 gl_context.cc:1118] OpenGL error checking is disabled",
     "Graph successfully started running.",
-    "W1224 14:06:05.473999 2136208 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX."
+    "W1224 17:37:25.100000 2136208 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX."
   ]
 }
