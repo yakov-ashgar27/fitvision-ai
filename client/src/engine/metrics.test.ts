@@ -3,6 +3,7 @@ import { CompletedRep, EngineOptions, TechniqueEngine } from "./engine";
 import { CURL, SQUAT } from "./exercises.fixture";
 import { angle } from "./geometry";
 import { AngleSample, computeRepMetrics } from "./metrics";
+import { addNoise } from "./perturb";
 import { script } from "./synthetic";
 import { setPayload } from "../workout";
 
@@ -112,8 +113,30 @@ describe("T3 metrics from the engine (flag repMetrics)", () => {
     for (const seconds of [1.2, 2.4, 4]) {
       const ma = engineReps({ metrics: true, filter: "moving-average" }, seconds)[0].metrics!;
       const eu = engineReps({ metrics: true, filter: "one-euro" }, seconds)[0].metrics!;
-      expect(Math.abs(ma.peak_descent_deg_s! - eu.peak_descent_deg_s!)).toBeLessThanOrEqual(1.5);
-      expect(Math.abs(ma.peak_ascent_deg_s! - eu.peak_ascent_deg_s!)).toBeLessThanOrEqual(1.5);
+      // the window scales with the rep duration, which depends slightly on where the live filter puts the rep's
+      // start and end, so the two agree to within 1.5% rather than exactly
+      expect(Math.abs(ma.peak_descent_deg_s! - eu.peak_descent_deg_s!)).toBeLessThanOrEqual(0.015 * ma.peak_descent_deg_s!);
+      expect(Math.abs(ma.peak_ascent_deg_s! - eu.peak_ascent_deg_s!)).toBeLessThanOrEqual(0.015 * ma.peak_ascent_deg_s!);
+    }
+  });
+
+  it("are robust to tracking noise: mean bias of the peak under 6%, also on slow reps (40 noisy reps per case)", () => {
+    // reference: the true peak speed of the clean synthetic angle, sampled at 1000 fps
+    for (const seconds of [2.4, 4]) {
+      const dense = script("squat", [{ bottom: 85 }], 1000, seconds).map((f) => (angle(f.world[23], f.world[25], f.world[27], true) + angle(f.world[24], f.world[26], f.world[28], true)) / 2);
+      let truth = 0;
+      for (let i = 1; i < dense.length; i++) truth = Math.max(truth, Math.abs(dense[i] - dense[i - 1]) * 1000);
+      const peaks: number[] = [];
+      for (let seed = 1; seed <= 40; seed++) {
+        const eng = new TechniqueEngine(SQUAT, { metrics: true });
+        for (const f of addNoise(script("squat", [{ bottom: 85 }], 30, seconds), { seed, imageSigma: 0.004, worldSigma: 0.01 })) {
+          const r = eng.process({ image: f.image, world: f.world, t: f.t });
+          if (r) peaks.push(r.metrics!.peak_descent_deg_s!);
+        }
+      }
+      const mean = peaks.reduce((a, b) => a + b, 0) / peaks.length;
+      expect(peaks.length).toBe(40);
+      expect(Math.abs(mean - truth) / truth).toBeLessThan(0.06);
     }
   });
 

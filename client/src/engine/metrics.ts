@@ -16,15 +16,21 @@
  * - hold window: the longest run of consecutive samples around the bottom whose angle is within holdBandDeg of it.
  * - descent_ms = start of hold − first sample; hold_ms = end of hold − start of hold; ascent_ms = last sample − end
  *   of hold. Each boundary is rounded to whole ms once, so the three add up exactly to the rep's duration.
- * - angular velocity at a sample = least-squares slope of the angle over the samples within ±velocityWindowMs
- *   of it, in degrees per second; it needs at least 3 samples and no gap longer than maxGapMs inside the window,
+ * - angular velocity at a sample = least-squares slope of the angle over the samples within ±w of it, in degrees
+ *   per second, where w = max(minVelocityWindowMs, velocityWindowFraction × rep duration) — by default ±15% of
+ *   the rep, at least ±70 ms. It needs at least 3 samples and no gap longer than maxGapMs inside the window,
  *   otherwise that sample has no velocity (the motion across a gap is unknown).
  * - peak_descent_deg_s: the largest closing speed at samples before the hold; peak_ascent_deg_s: the largest
  *   opening speed at samples after it. Positive magnitudes; null when the phase has fewer than minPairs samples
  *   with a velocity.
  *
- * A centred window still averages the slope over ~5 samples at 30 fps, so a very sharp peak reads slightly lower
- * than it is. Compare like with like (same fps).
+ * Why a window proportional to the rep: the peak is the MAXIMUM of a noisy velocity curve, so noise biases it
+ * upwards, and a fixed short window is worst on slow reps (more samples, less true speed). Measured on 120 noisy
+ * synthetic squats per condition (joint-angle jitter 0.9° / 1.7° / 3.2°, see docs/p0): a fixed ±70 ms window
+ * read +16% / +32% / +62% too high on 2.4 s reps and up to +121% on 4 s reps; ±15% of the rep reads at most
+ * +0.6% / +2.1% / +4.8% (1.4–3.3% on 1.2 s reps), and is within 1% of the truth on clean data. The spread of a
+ * single rep's peak stays 3–18%, so compare averages over sets, not single reps. Compare like with like (same fps).
+ * Reproduce: npx vite-node scripts/velocity-noise.ts
  */
 
 export interface AngleSample {
@@ -37,13 +43,15 @@ export interface MetricsOptions {
   holdBandDeg: number;
   /** a velocity window may not contain a gap longer than this (default 200 ms) */
   maxGapMs: number;
-  /** half-width of the centred window for the velocity (default 70 ms: 5 samples at 30 fps) */
-  velocityWindowMs: number;
+  /** half-width of the centred velocity window as a share of the rep duration (default 0.15) */
+  velocityWindowFraction: number;
+  /** smallest half-width of the velocity window (default 70 ms: 5 samples at 30 fps) */
+  minVelocityWindowMs: number;
   /** a phase needs at least this many samples with a velocity for a peak (default 2) */
   minPairs: number;
 }
 
-export const METRICS_DEFAULTS: MetricsOptions = { holdBandDeg: 5, maxGapMs: 200, velocityWindowMs: 70, minPairs: 2 };
+export const METRICS_DEFAULTS: MetricsOptions = { holdBandDeg: 5, maxGapMs: 200, velocityWindowFraction: 0.15, minVelocityWindowMs: 70, minPairs: 2 };
 
 export interface RepMetrics {
   /** definition version: bump when a definition above changes, so stored numbers stay comparable */
@@ -87,13 +95,14 @@ export function computeRepMetrics(samples: AngleSample[], opts: Partial<MetricsO
 
   let maxGap = 0;
   for (let i = 1; i < s.length; i++) maxGap = Math.max(maxGap, s[i].t - s[i - 1].t);
+  const half = Math.max(o.minVelocityWindowMs, o.velocityWindowFraction * (s[s.length - 1].t - s[0].t));
   let peakDown: number | null = null;
   let peakUp: number | null = null;
   let pairsDown = 0;
   let pairsUp = 0;
   for (let i = 0; i < s.length; i++) {
     if (i >= h0 && i <= h1) continue; // the hold itself
-    const v = slope(s, i, o.velocityWindowMs, o.maxGapMs);
+    const v = slope(s, i, half, o.maxGapMs);
     if (v === null) continue;
     if (i < h0) {
       pairsDown++;
