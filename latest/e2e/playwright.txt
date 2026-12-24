@@ -2,22 +2,19 @@
 [WebServer] INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
 [WebServer] INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: the 17 tables of section 4.3 with the indexes of table 6.5.
 [WebServer] INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Calibrate the biceps-curl rules after the first real-phone trial (12.11.2026, chapter 10).
-[WebServer] INFO:     Started server process [4177]
+[WebServer] INFO:     Started server process [4214]
 [WebServer] INFO:     Waiting for application startup.
 [WebServer] INFO:     Application startup complete.
 [WebServer] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 
 Running 7 tests using 2 workers
 
-[WebServer] 2026-12-24 12:22:11,903 INFO fitvision.rum {"rum": "LCP", "value": 572.0, "page": "/register", "device": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36", "role": null}
-[WebServer] 2026-12-24 12:22:11,903 INFO fitvision.rum {"rum": "INP", "value": 16.0, "page": "/", "device": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36", "role": null}
-[WebServer] 2026-12-24 12:22:11,903 INFO fitvision.rum {"rum": "CLS", "value": 0.0, "page": "/", "device": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36", "role": null}
-  ✓  2 [mobile] › e2e/mediapipe.spec.ts:10:1 › pose model detects a body from the camera in real time (15.1s)
-  ✓  1 [mobile] › e2e/p0-flags.spec.ts:81:1 › P0 flags off (default): V1 behaviour, nothing new stored or sent (32.2s)
-  ✓  3 [mobile] › e2e/workout.spec.ts:9:1 › trainee squat workout, live feedback and report (UC-1, TC-01, TC-02) (31.7s)
-  ✓  4 [mobile] › e2e/p0-flags.spec.ts:96:1 › P0 flags on: confidence, metrics and local clips work end to end, and nothing new leaves the phone (31.7s)
-  ✓  6 [desktop] › e2e/trainer.spec.ts:5:1 › trainer reviews, exports and sends a report (1.8s)
-  ✓  7 [desktop] › e2e/trainer.spec.ts:26:1 › trainee cannot open the trainer dashboard (RBAC in the UI and the API) (933ms)
-  ✓  5 [mobile] › e2e/workout.spec.ts:41:1 › offline set is kept on the phone and synced later (TC-03, NFR-12) (31.8s)
+  ✓  1 [mobile] › e2e/mediapipe.spec.ts:10:1 › pose model detects a body from the camera in real time (17.8s)
+  ✓  2 [mobile] › e2e/p0-flags.spec.ts:81:1 › P0 flags off (default): V1 behaviour, nothing new stored or sent (32.7s)
+  ✓  3 [mobile] › e2e/workout.spec.ts:9:1 › trainee squat workout, live feedback and report (UC-1, TC-01, TC-02) (32.4s)
+  ✓  4 [mobile] › e2e/p0-flags.spec.ts:96:1 › P0 flags on: confidence, metrics and local clips work end to end, and nothing new leaves the phone (31.8s)
+  ✓  6 [desktop] › e2e/trainer.spec.ts:5:1 › trainer reviews, exports and sends a report (2.4s)
+  ✓  7 [desktop] › e2e/trainer.spec.ts:26:1 › trainee cannot open the trainer dashboard (RBAC in the UI and the API) (1.2s)
+  ✓  5 [mobile] › e2e/workout.spec.ts:41:1 › offline set is kept on the phone and synced later (TC-03, NFR-12) (31.9s)
 
-  7 passed (1.4m)
+  7 passed (1.5m)

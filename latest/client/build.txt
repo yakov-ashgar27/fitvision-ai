@@ -19,28 +19,28 @@ computing gzip size...
 [2mdist/[22m[2massets/[22m[36mformat-868eUAWx.js       [39m[1m[2m  0.70 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
 [2mdist/[22m[2massets/[22m[36mgeometry-D4FBFRuU.js     [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
 [2mdist/[22m[2massets/[22m[36mTrendsChart-DHSTE25S.js  [39m[1m[2m  1.05 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
-[2mdist/[22m[2massets/[22m[36mMyReports-BQuP_njc.js    [39m[1m[2m  1.11 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m
-[2mdist/[22m[2massets/[22m[36mLogin-BWFeIgB6.js        [39m[1m[2m  1.32 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m
-[2mdist/[22m[2massets/[22m[36mAudit-DDcUr6-9.js        [39m[1m[2m  1.64 kB[22m[1m[22m[2m │ gzip:   0.81 kB[22m
-[2mdist/[22m[2massets/[22m[36mUsers-BDm4lk2k.js        [39m[1m[2m  1.96 kB[22m[1m[22m[2m │ gzip:   1.06 kB[22m
-[2mdist/[22m[2massets/[22m[36mDiag-CNCGnhoX.js         [39m[1m[2m  2.01 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m
-[2mdist/[22m[2massets/[22m[36mRegister-7z7-00-g.js     [39m[1m[2m  2.27 kB[22m[1m[22m[2m │ gzip:   1.02 kB[22m
-[2mdist/[22m[2massets/[22m[36mHistory-DzCqNRsh.js      [39m[1m[2m  2.56 kB[22m[1m[22m[2m │ gzip:   1.30 kB[22m
+[2mdist/[22m[2massets/[22m[36mMyReports-kSvjtrdk.js    [39m[1m[2m  1.11 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m
+[2mdist/[22m[2massets/[22m[36mLogin-0yu81grR.js        [39m[1m[2m  1.32 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m
+[2mdist/[22m[2massets/[22m[36mAudit-CDt1tdMR.js        [39m[1m[2m  1.64 kB[22m[1m[22m[2m │ gzip:   0.81 kB[22m
+[2mdist/[22m[2massets/[22m[36mUsers-CYeKn_CX.js        [39m[1m[2m  1.96 kB[22m[1m[22m[2m │ gzip:   1.06 kB[22m
+[2mdist/[22m[2massets/[22m[36mDiag-BGYfdAd2.js         [39m[1m[2m  2.01 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m
+[2mdist/[22m[2massets/[22m[36mRegister-C29DklqI.js     [39m[1m[2m  2.27 kB[22m[1m[22m[2m │ gzip:   1.02 kB[22m
+[2mdist/[22m[2massets/[22m[36mHistory-DpdgLfnr.js      [39m[1m[2m  2.56 kB[22m[1m[22m[2m │ gzip:   1.30 kB[22m
 [2mdist/[22m[2massets/[22m[36mspeech-Dau3SMT5.js       [39m[1m[2m  2.98 kB[22m[1m[22m[2m │ gzip:   1.33 kB[22m
-[2mdist/[22m[2massets/[22m[36mSummary-C40iJBTb.js      [39m[1m[2m  3.18 kB[22m[1m[22m[2m │ gzip:   1.25 kB[22m
+[2mdist/[22m[2massets/[22m[36mSummary-CrHCZs3_.js      [39m[1m[2m  3.18 kB[22m[1m[22m[2m │ gzip:   1.25 kB[22m
 [2mdist/[22m[2massets/[22m[36mposeClient-haQN-NKP.js   [39m[1m[2m  4.63 kB[22m[1m[22m[2m │ gzip:   2.06 kB[22m
-[2mdist/[22m[2massets/[22m[36mDashboard-CnKLUS-5.js    [39m[1m[2m  4.79 kB[22m[1m[22m[2m │ gzip:   1.89 kB[22m
+[2mdist/[22m[2massets/[22m[36mDashboard-DbyqWiLi.js    [39m[1m[2m  4.79 kB[22m[1m[22m[2m │ gzip:   1.89 kB[22m
 [2mdist/[22m[2massets/[22m[36mweb-vitals-DTdQsl0v.js   [39m[1m[2m  5.52 kB[22m[1m[22m[2m │ gzip:   2.12 kB[22m
-[2mdist/[22m[2massets/[22m[36mHome-pR2hPrpo.js         [39m[1m[2m  5.68 kB[22m[1m[22m[2m │ gzip:   2.25 kB[22m
-[2mdist/[22m[2massets/[22m[36mExercises-Dqbhno_N.js    [39m[1m[2m  5.89 kB[22m[1m[22m[2m │ gzip:   2.01 kB[22m
-[2mdist/[22m[2massets/[22m[36mReportPage-OnQwyCyw.js   [39m[1m[2m  5.98 kB[22m[1m[22m[2m │ gzip:   2.23 kB[22m
-[2mdist/[22m[2massets/[22m[36mSetup-Cy2YjU84.js        [39m[1m[2m  6.47 kB[22m[1m[22m[2m │ gzip:   2.77 kB[22m
-[2mdist/[22m[2massets/[22m[36mSettings-XpnwGq8U.js     [39m[1m[2m  6.48 kB[22m[1m[22m[2m │ gzip:   2.49 kB[22m
-[2mdist/[22m[2massets/[22m[36mTraineePage-NDy6Xqqq.js  [39m[1m[2m  6.62 kB[22m[1m[22m[2m │ gzip:   2.49 kB[22m
+[2mdist/[22m[2massets/[22m[36mHome-CsNAdX2h.js         [39m[1m[2m  5.68 kB[22m[1m[22m[2m │ gzip:   2.25 kB[22m
+[2mdist/[22m[2massets/[22m[36mExercises-BQCXYC1S.js    [39m[1m[2m  5.89 kB[22m[1m[22m[2m │ gzip:   2.01 kB[22m
+[2mdist/[22m[2massets/[22m[36mReportPage-CfCACeYI.js   [39m[1m[2m  5.98 kB[22m[1m[22m[2m │ gzip:   2.23 kB[22m
+[2mdist/[22m[2massets/[22m[36mSetup-bcuEeQiR.js        [39m[1m[2m  6.47 kB[22m[1m[22m[2m │ gzip:   2.77 kB[22m
+[2mdist/[22m[2massets/[22m[36mSettings-DL0T-Qr3.js     [39m[1m[2m  6.48 kB[22m[1m[22m[2m │ gzip:   2.49 kB[22m
+[2mdist/[22m[2massets/[22m[36mTraineePage-CWNR7rsP.js  [39m[1m[2m  6.62 kB[22m[1m[22m[2m │ gzip:   2.49 kB[22m
 [2mdist/[22m[2massets/[22m[36mworkout-B8UZQZHi.js      [39m[1m[2m 13.03 kB[22m[1m[22m[2m │ gzip:   4.79 kB[22m
-[2mdist/[22m[2massets/[22m[36mLive-B5ZaUpo7.js         [39m[1m[2m 19.52 kB[22m[1m[22m[2m │ gzip:   7.94 kB[22m
+[2mdist/[22m[2massets/[22m[36mLive-Bnow6MYJ.js         [39m[1m[2m 19.73 kB[22m[1m[22m[2m │ gzip:   8.02 kB[22m
 [2mdist/[22m[2massets/[22m[36mVirtualList-BV5gsxQE.js  [39m[1m[2m 35.76 kB[22m[1m[22m[2m │ gzip:  10.91 kB[22m
 [2mdist/[22m[2massets/[22m[36mquery-DMrHPFWj.js        [39m[1m[2m 48.56 kB[22m[1m[22m[2m │ gzip:  14.92 kB[22m
-[2mdist/[22m[2massets/[22m[36mindex-uCmAaZTU.js        [39m[1m[2m268.92 kB[22m[1m[22m[2m │ gzip:  86.69 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-QdmkjJAW.js        [39m[1m[2m268.92 kB[22m[1m[22m[2m │ gzip:  86.68 kB[22m
 [2mdist/[22m[2massets/[22m[36mrecharts-CafPervD.js     [39m[1m[2m410.59 kB[22m[1m[22m[2m │ gzip: 112.39 kB[22m
-[32m✓ built in 3.23s[39m
+[32m✓ built in 3.55s[39m
