@@ -13,7 +13,7 @@ FitVision AI מזהה את שלד המתאמן ממצלמת הטלפון ונו�
 - [`client/src/engine/engine.ts`](client/src/engine/engine.ts): מכונת המצבים שסופרת חזרות מזוויות המפרקים, כולל היסטרזיס וסינון רעשים.
 - [`client/src/offline/sync.ts`](client/src/offline/sync.ts): תור לא מקוון ב-IndexedDB, שמסתנכרן לשרת בלי לאבד נתונים.
 - [`server/app/routers/`](server/app/routers/) ו-[`server/tests/test_rbac.py`](server/tests/test_rbac.py): הרשאות לפי תפקיד, והבדיקות שלהן.
-- [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ‏38 בדיקות שרת ו-28 בדיקות לקוח ו-E2E, על SQLite, ‏PostgreSQL ו-SQL Server.
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ‏38 בדיקות שרת ו-141 בדיקות לקוח ו-E2E, על SQLite, ‏PostgreSQL ו-SQL Server.
 
 ## מסמך האפיון
 
